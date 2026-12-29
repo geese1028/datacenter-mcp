@@ -61,7 +61,7 @@ const files = new Set([
   ...['calendar', 'catalog', 'core', 'io', 'server', 'workbook', 'workflows'].map(
     (x) => 'lib/' + x + '.js',
   ),
-  ...['build', 'check', 'plugin', 'skills', 'release'].map((x) => 'scripts/' + x + '.js'),
+  ...['build', 'check', 'plugin', 'skills', 'release', 'desktop'].map((x) => 'scripts/' + x + '.js'),
   ...['mcp', 'interfaces', 'intelligence', 'measurements', 'operations', 'transport'].map(
     (x) => 'test/' + x + '.test.js',
   ),

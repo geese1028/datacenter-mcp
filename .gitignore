@@ -16,6 +16,7 @@ yarn-error.log*
 *.pdf
 *.zip
 *.tgz
+*.mcpb
 *.xlsx
 *.p12
 *.pfx

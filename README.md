@@ -48,6 +48,12 @@ Try “Use $dcfg-maintenance-window on the fictional bookings. What changes with
 
 To inspect the individual skills without installing the plugin, run `npx skills add geese1028/datacenter-mcp --list`. For example, add `--skill dcfg-maintenance-window` instead of `--list` to install that one skill. Each source skill includes a fictional JSON example and a link to its browser tool for clients that import only one file.
 
+### Desktop bundle
+
+For desktop clients that support [MCP Bundles](https://github.com/modelcontextprotocol/mcpb), open [dcfg-field-tools.mcpb](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/dcfg-field-tools.mcpb) using the client's local extension installer. Review the requested permissions before installing. The unsigned bundle contains the same local server as the plugin. Use one server installation per client. Download the [SHA-256 checksum](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/dcfg-field-tools.mcpb.sha256) and [server metadata](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/server.json) to verify the file. The separate skills package is optional.
+
+Run `npm run desktop` in a development checkout to reproduce the bundle from the included server. This packaging step lists the available tools, prompts and example resources over local stdio.
+
 ### Use another MCP client
 
 Download and extract the plugin. Replace the example path with the absolute path to the extracted `server/index.mjs`. This server runs over stdio. There is no remote MCP service to sign in to.

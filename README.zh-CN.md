@@ -42,6 +42,8 @@ codex plugin add dcfg-field-tools@dcfg-field
 
 需要单独挑选技能时，可先执行 `npx skills add geese1028/datacenter-mcp --list` 查看全部 10 个技能。将 `--list` 改为 `--skill dcfg-maintenance-window` 可单独安装维护窗口技能。GitHub 主分支中的每个技能文件都包含虚构输入和对应的网页工具链接。
 
+如果桌面客户端支持 MCPB，可直接下载 [MCPB 本地扩展](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/dcfg-field-tools.mcpb)，通过客户端的本地扩展安装功能打开。扩展未签名，请核对[文件校验值](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/dcfg-field-tools.mcpb.sha256)和权限。它与完整插件内置同一个 MCP 服务，每个客户端选一种方式即可。独立技能包可按需下载。
+
 也可以在支持 stdio 的客户端配置 `node`，参数填完整插件解压后的 `server/index.mjs` 绝对路径。技能说明和表格字段在 [skills](plugins/dcfg-field-tools/skills/) 目录。三个组合评审分别覆盖维护、调试和容量核查。命令行也能独立输出待复核清单。
 
 ```sh

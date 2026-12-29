@@ -27,7 +27,8 @@
     "test": "node --test test/*.test.js",
     "build": "node scripts/build.js && node scripts/plugin.js && node scripts/skills.js",
     "check": "node scripts/check.js",
-    "release": "npm run build && npm run check && npm test && node scripts/release.js"
+    "desktop": "node scripts/desktop.js",
+    "release": "npm run build && npm run check && npm test && node scripts/release.js && npm run desktop"
   },
   "keywords": [
     "mcp",
