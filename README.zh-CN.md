@@ -1,12 +1,12 @@
 # DCFG 数据中心免费工具箱
 
-[打开工具箱](https://dcfg-field-tools.geese1028.chatgpt.site/) · [单文件离线版](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-field-tools.html) · [示例和 CSV 模板](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-examples.zip) · [English](README.md)
+[打开工具箱](https://dcfg-field-tools.geese1028.chatgpt.site/) · [单文件离线版](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-offline.zip) · [示例和 CSV 模板](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-examples.zip) · [English](README.md)
 
 两项维护共用一名见证人。第一项晚开工 15 分钟，第二项还来得及吗？
 
 打开[维护窗口示例](https://dcfg-field-tools.geese1028.chatgpt.site/#window)，第二项工作会晚 10 分钟结束。把第二项的 `Transfer (min)` 改为 4，点击 `Run review`，缺口增加到 14 分钟。点 `Excel` 即可下载时间表和待复核事项，补充责任人、日期与复测结果。
 
-这十个工具均免费。网页界面为英文，支持本地使用，无需注册、API 密钥、购买图书或安装 AI 客户端。保存离线版时，请将文件保存为 HTML。`Save offline` 保存工具本身，`Save inputs` 单独保存当前填写的数据。
+这十个工具均免费。网页界面为英文，支持本地使用，无需注册、API 密钥、购买图书或安装 AI 客户端。下载离线版 ZIP 并解压，双击里面的 HTML 文件即可使用。`Save offline` 保存工具本身，`Save inputs` 单独保存当前填写的数据。
 
 | 工具 | 能回答的问题 |
 | --- | --- |

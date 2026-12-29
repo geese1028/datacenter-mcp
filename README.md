@@ -1,12 +1,12 @@
 # DCFG Field Tools
 
-[Open all ten tools](https://dcfg-field-tools.geese1028.chatgpt.site/) · [Download a clean offline copy](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-field-tools.html) · [中文说明](README.zh-CN.md) · [Data Center Field Guides](https://datacenterfieldguides.com/)
+[Open all ten tools](https://dcfg-field-tools.geese1028.chatgpt.site/) · [Download a clean offline copy](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-offline.zip) · [中文说明](README.zh-CN.md) · [Data Center Field Guides](https://datacenterfieldguides.com/)
 
 Two jobs share one witness. The first starts 15 minutes late. Can the second finish before the witness leaves?
 
 [Open the maintenance example](https://dcfg-field-tools.geese1028.chatgpt.site/#window). The second job misses the booking by **10 minutes**. Change its transfer time to 4 minutes and run the review again. The shortfall increases to **14 minutes**. Export the schedule, exceptions and follow-up queue to Excel.
 
-The browser application is free and runs locally. No subscription, API key, account or AI model is required. Download the HTML file and open it in a current browser to work offline. The Node.js CLI, MCP server, agent workflows and skills are free as well.
+The browser application is free and runs locally. No subscription, API key, account or AI model is required. Extract the offline ZIP and open the single HTML file in a current browser. The Node.js CLI, MCP server, agent workflows and skills are free as well.
 
 ## Choose a task
 

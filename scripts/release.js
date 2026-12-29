@@ -34,7 +34,7 @@ function group(prefix) {
   );
 }
 copyFileSync('index.html', dir + '/dcfg-field-tools.html');
-record('dcfg-field-tools.html');
+bundle('dcfg-offline.zip', { 'dcfg-field-tools.html': 'index.html' });
 bundle('dcfg-field-tools.zip', group(root));
 bundle('dcfg-skills.zip', { ...group(root + 'skills/'), LICENSE: 'LICENSE' });
 bundle('dcfg-examples.zip', { ...group('examples/'), LICENSE: 'LICENSE' });
