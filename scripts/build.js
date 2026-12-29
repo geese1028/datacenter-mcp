@@ -1,7 +1,8 @@
-import { build } from 'esbuild';
+import { build, transform } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tools } from '../lib/catalog.js';
+import { VERSION } from '../lib/core.js';
 import { workflows, packExample } from '../lib/workflows.js';
 import { csv } from '../lib/io.js';
 
@@ -50,7 +51,64 @@ for (const t of tools) {
 }
 mkdirSync('examples/packs', { recursive: true });
 for (const w of workflows)
-  writeFileSync('examples/packs/' + w.slug + '.json', JSON.stringify(packExample(w), null, 2) + '\n');
+  writeFileSync(
+    'examples/packs/' + w.slug + '.json',
+    JSON.stringify(packExample(w), null, 2) + '\n',
+  );
 console.log(
   'Standalone index.html · ' + Buffer.byteLength(html) + ' bytes · ' + tools.length + ' examples',
+);
+
+// The official host supplies the site navigation and the three original tools.
+// Reuse the exact offline calculator code and scope its styles to this workspace.
+const live = 'artifacts/website/';
+mkdirSync(live, { recursive: true });
+const partial = html
+  .slice(html.indexOf('<div class="breadcrumb">'), html.indexOf('</main>'))
+  .replace('<h1 id="title"></h1>', '<h2 id="title"></h2>')
+  .replace('id="review"', 'id="review-log"')
+  .replace(
+    'id="editor" novalidate',
+    'id="editor" novalidate autocomplete="off" data-clarity-mask="true"',
+  )
+  .replace(
+    '<a id="source"',
+    '<span class="hub-links"><a id="sample-report" href="/downloads/ai-tools/samples/window.xlsx" download>Sample Excel report</a><a id="source" href="/blog/two-mops-one-maintenance-window"',
+  )
+  .replace('Read the field note</a>', 'Read the field note</a></span>')
+  .replace('<footer>', '<footer class="review-foot">');
+if (
+  !partial.includes('id="stage"') ||
+  !partial.includes('id="editor"') ||
+  partial.includes('<script')
+)
+  throw new Error('Review fragment is incomplete');
+const css = source('web/style.css')
+  .replaceAll(':root {', '& {')
+  .replaceAll('#review {', '#review-log {')
+  .replaceAll(/\bh1\b/g, '#title');
+const scoped = await transform(':where(.dcfg-workbench){' + css + '}', {
+  loader: 'css',
+  supported: { nesting: false },
+  minify: true,
+});
+writeFileSync(live + 'workbench.html', partial.trim() + '\n');
+writeFileSync(live + 'workbench.css', scoped.code);
+writeFileSync(live + 'engine.js', script);
+writeFileSync(
+  live + 'tools.json',
+  JSON.stringify(
+    {
+      version: VERSION,
+      tools: tools.map(({ title, slug, name, summary, group }) => ({
+        title,
+        slug,
+        name,
+        summary,
+        group,
+      })),
+    },
+    null,
+    2,
+  ) + '\n',
 );

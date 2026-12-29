@@ -7,6 +7,40 @@ import { el, $, button, pager, showReport } from './report.js';
 
 const sample = 'Fictional example';
 const sessions = new Map();
+const hub = $('fieldhub');
+const hubTitle = document.title;
+function selectPage(slug, review) {
+  const companion = document.querySelector(
+    '[data-companion="' + (['review', 'auditor', 'gb300'].includes(slug) ? slug : 'none') + '"]',
+  );
+  const active = !!(review || companion);
+  hub.classList.toggle('is-active', active);
+  $('workspace').hidden = !active;
+  $('calculator').hidden = !review;
+  $('toolpick').value = active ? slug : '';
+  $('tool-index').hidden = active;
+  for (const section of document.querySelectorAll('[data-companion]'))
+    section.hidden = section !== companion;
+  for (const a of $('tools').querySelectorAll('a')) {
+    if (active && a.hash === '#' + slug) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+  if (!review) {
+    document.title = companion
+      ? companion.querySelector('h2').textContent + ' · ' + hubTitle
+      : hubTitle;
+    if (!companion) $('toolpick').value = '';
+  }
+  if (slug === 'downloads') {
+    $('downloads').scrollIntoView({ block: 'start' });
+    $('downloads').focus({ preventScroll: true });
+  } else {
+    window.scrollTo(0, 0);
+    if (active) $('workspace').focus({ preventScroll: true });
+    else if (slug === 'all') $('hub-heading').focus({ preventScroll: true });
+  }
+  return !!review;
+}
 let tool,
   state,
   timer,
@@ -122,7 +156,11 @@ function formField(data, k, f, prefix = '') {
     if (value === undefined) delete data[k];
     else data[k] = value;
     invalidate();
-    if (tool.slug === 'idc' && (prefix || k === 'snapshot') && state.origin === 'Public DCFG snapshot') {
+    if (
+      tool.slug === 'idc' &&
+      (prefix || k === 'snapshot') &&
+      state.origin === 'Public DCFG snapshot'
+    ) {
       state.origin = 'Edited public snapshot';
       $('datalabel').textContent = state.origin;
     }
@@ -218,7 +256,9 @@ function rowEditor(key, f) {
   return box;
 }
 function canReplace(msg) {
-  return !state.edited || window.confirm(msg + ' Unsaved edits to the replaced inputs will be lost.');
+  return (
+    !state.edited || window.confirm(msg + ' Unsaved edits to the replaced inputs will be lost.')
+  );
 }
 function idcLoad() {
   const btn = button('Load public data', async () => {
@@ -232,11 +272,20 @@ function idcLoad() {
       const ends = data.records.map((d) => d.date).sort();
       const start = data.snapshot.match(/^\d{4}-\d\d-\d\d/)?.[0] || ends[0];
       const from = new Date(Date.parse(start) - 30 * 86400000).toISOString().slice(0, 10);
-      reset({ from, through: ends.at(-1), view: 'all', ...data }, 'Public DCFG snapshot', true, false);
+      reset(
+        { from, through: ends.at(-1), view: 'all', ...data },
+        'Public DCFG snapshot',
+        true,
+        false,
+      );
       toast('Read ' + data.records.length + ' event, credit, repurchase and research records.');
     } catch (e) {
       if (token === loadID)
-        fail(new Error('Could not load DCFG. Use a local input or check your connection. ' + e.message));
+        fail(
+          new Error(
+            'Could not load DCFG. Use a local input or check your connection. ' + e.message,
+          ),
+        );
     } finally {
       btn.textContent = 'Load public data';
       btn.disabled = false;
@@ -279,20 +328,29 @@ function reset(input, origin, automatic = true, edited = false) {
 }
 function openTool() {
   loadID++;
-  tool = tools.find((t) => t.slug === location.hash.slice(1)) ?? tools[0];
+  const slug = location.hash.slice(1);
+  const requested = tools.find((t) => t.slug === slug);
+  if (hub && !selectPage(slug, requested)) return;
+  tool = requested ?? tools[0];
   const idx = tools.indexOf(tool);
   for (const a of $('tools').querySelectorAll('a')) {
     if (a.hash === '#' + tool.slug) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   $('toolpick').value = tool.slug;
-  $('category').textContent = tool.group + ' / ' + String(idx + 1).padStart(2, '0');
+  $('category').textContent = hub
+    ? tool.group
+    : tool.group + ' / ' + String(idx + 1).padStart(2, '0');
   $('title').textContent = tool.title;
   $('intro').textContent = tool.summary;
   $('scope').textContent = tool.scope;
   $('source').href = tool.source;
   $('source').textContent = tool.slug === 'idc' ? 'Open IDC calendar' : 'Read the field note';
-  document.title = tool.title + ' · DCFG Field Tools';
+  document.title = tool.title + ' · ' + (hub ? hubTitle : 'DCFG Field Tools');
+  if (hub) {
+    $('sample-report').href = '/downloads/ai-tools/samples/' + tool.slug + '.xlsx';
+    $('sample-report').textContent = 'Sample Excel report';
+  }
   $('validation').hidden = true;
   if (sessions.has(tool.slug)) {
     state = sessions.get(tool.slug);
@@ -306,19 +364,20 @@ function boot() {
   $('version').textContent = 'Version ' + VERSION;
   $('notice').textContent = NOTICE;
   let group;
-  for (const [i, t] of tools.entries()) {
-    if (t.group !== group) {
-      group = t.group;
-      $('tools').append(el('h2', '', group));
+  if (!hub)
+    for (const [i, t] of tools.entries()) {
+      if (t.group !== group) {
+        group = t.group;
+        $('tools').append(el('h2', '', group));
+      }
+      const link = el('a');
+      link.href = '#' + t.slug;
+      link.append(el('span', '', String(i + 1).padStart(2, '0')), t.title);
+      $('tools').append(link);
+      $('toolpick').append(new Option(t.title, t.slug));
     }
-    const link = el('a');
-    link.href = '#' + t.slug;
-    link.append(el('span', '', String(i + 1).padStart(2, '0')), t.title);
-    $('tools').append(link);
-    $('toolpick').append(new Option(t.title, t.slug));
-  }
   $('toolpick').onchange = (e) => {
-    location.hash = e.target.value;
+    location.hash = e.target.value || 'all';
   };
   $('privacy').onclick = () => $('info').showModal();
   $('example').onclick = () => {
@@ -355,8 +414,13 @@ function boot() {
       'text/csv;charset=utf-8',
     );
   $('print').onclick = () => window.print();
-  window.addEventListener('beforeprint', () => renderReport(true));
-  window.addEventListener('afterprint', () => renderReport());
+  const canPrint = () => state && (!hub || !$('calculator').hidden);
+  window.addEventListener('beforeprint', () => {
+    if (canPrint()) renderReport(true);
+  });
+  window.addEventListener('afterprint', () => {
+    if (canPrint()) renderReport();
+  });
   window.addEventListener('hashchange', openTool);
   openTool();
 }

@@ -23,7 +23,7 @@ Close with remaining uncertainty and the smallest evidence request that would ch
 
 ## If you received only this file
 
-This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://dcfg-field-tools.geese1028.chatgpt.site/#diligence) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-site-diligence/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
+This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://datacenterfieldguides.com/ai-auditor#diligence) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-site-diligence/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
 
 Use a single boundary, design condition and contingency. Each limit must already be a net IT figure or be converted with a documented factor. Shared or serial limits are never added.
 

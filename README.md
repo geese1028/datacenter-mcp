@@ -1,37 +1,39 @@
 # DCFG Field Tools
 
-[Open all ten tools](https://dcfg-field-tools.geese1028.chatgpt.site/) · [Download a clean offline copy](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-offline.zip) · [中文说明](README.zh-CN.md) · [Data Center Field Guides](https://datacenterfieldguides.com/)
+[Open AI Tools on Data Center Field Guides](https://datacenterfieldguides.com/ai-auditor) · [Download a clean offline copy](https://datacenterfieldguides.com/downloads/ai-tools/dcfg-offline.zip) · [中文说明](README.zh-CN.md) · [Data Center Field Guides](https://datacenterfieldguides.com/)
 
 Two jobs share one witness. The first starts 15 minutes late. Can the second finish before the witness leaves?
 
-[Open the maintenance example](https://dcfg-field-tools.geese1028.chatgpt.site/#window). The second job misses the booking by **10 minutes**. Change its transfer time to 4 minutes and run the review again. The shortfall increases to **14 minutes**. Export the schedule, exceptions and follow-up queue to Excel.
+[Open the maintenance example](https://datacenterfieldguides.com/ai-auditor#window). The second job misses the booking by **10 minutes**. Change its transfer time to 4 minutes and run the review again. The shortfall increases to **14 minutes**. Export the schedule, exceptions and follow-up queue to Excel.
 
 The browser application is free and runs locally. No subscription, API key, account or AI model is required. Extract the offline ZIP and open the single HTML file in a current browser. The Node.js CLI, MCP server, agent workflows and skills are free as well.
 
-[![The fictional maintenance schedule shows Check B finishing ten minutes past the witness booking.](https://dcfg-field-tools.geese1028.chatgpt.site/samples/maintenance-window.png)](https://dcfg-field-tools.geese1028.chatgpt.site/#window)
+[![The fictional maintenance schedule shows Check B finishing ten minutes past the witness booking.](https://datacenterfieldguides.com/downloads/ai-tools/samples/maintenance-window.png)](https://datacenterfieldguides.com/ai-auditor#window)
 
-[See what each example finds](examples/README.md) · [Download the ten Excel reports](https://dcfg-field-tools.geese1028.chatgpt.site/samples/dcfg-sample-reports.zip) · [Inspect the maintenance report](https://dcfg-field-tools.geese1028.chatgpt.site/samples/window.xlsx)
+[See what each example finds](examples/README.md) · [Download the ten Excel reports](https://datacenterfieldguides.com/downloads/ai-tools/samples/dcfg-sample-reports.zip) · [Inspect the maintenance report](https://datacenterfieldguides.com/downloads/ai-tools/samples/window.xlsx)
+
+[AI Tools](https://datacenterfieldguides.com/ai-auditor) also includes [DCFG 3P Review](https://datacenterfieldguides.com/ai-auditor#review), [Data Center Auditor](https://datacenterfieldguides.com/ai-auditor#auditor) and [GB300 Clearance](https://datacenterfieldguides.com/ai-auditor#gb300). The offline bundle covers the ten local reviews below.
 
 ## Choose a task
 
 | Open example | What the review produces | Local MCP tool |
 | --- | --- | --- |
-| [Maintenance window](https://dcfg-field-tools.geese1028.chatgpt.site/#window) | Resource waits, dependency dates, access deadlines and remaining margin | `audit_maintenance_window` |
-| [Procedure library](https://dcfg-field-tools.geese1028.chatgpt.site/#library) | SOP, MOP and EOP coverage, conflicting revisions, overdue reviews and transfers | `audit_procedure_library` |
-| [Handover evidence](https://dcfg-field-tools.geese1028.chatgpt.site/#handover) | Missing records, unresolved retests and acceptance contradictions | `audit_handover` |
-| [Shift exercise](https://dcfg-field-tools.geese1028.chatgpt.site/#drill) | Three fictional, two-stage exercises with a debrief | `run_shift_drill` |
-| [Telemetry integrity](https://dcfg-field-tools.geese1028.chatgpt.site/#telemetry) | Missing values, gaps, repeated measurements, clock evidence and original row numbers | `audit_telemetry` |
-| [CDU heat balance](https://dcfg-field-tools.geese1028.chatgpt.site/#cdu) | Thermal duty, signed error, dew margin and approach against supplied limits | `audit_cdu_commissioning` |
-| [Corrosion reports](https://dcfg-field-tools.geese1028.chatgpt.site/#corrosion) | Copper and silver pairing, units, blank records and comparable exposures | `review_corrosion_report` |
-| [CFD validation](https://dcfg-field-tools.geese1028.chatgpt.site/#cfd) | Matched inlet errors, bias, MAE, RMSE, uncertainty and missing heights | `review_cfd_validation` |
-| [Site due diligence](https://dcfg-field-tools.geese1028.chatgpt.site/#diligence) | Lowest traceable net IT limit, excluded evidence and unresolved dependencies | `review_site_capacity` |
-| [IDC intelligence](https://dcfg-field-tools.geese1028.chatgpt.site/#idc) | Issuer events, matched CapEx periods and project phase evidence | `review_idc_evidence` |
+| [Maintenance window](https://datacenterfieldguides.com/ai-auditor#window) | Resource waits, dependency dates, access deadlines and remaining margin | `audit_maintenance_window` |
+| [Procedure library](https://datacenterfieldguides.com/ai-auditor#library) | SOP, MOP and EOP coverage, conflicting revisions, overdue reviews and transfers | `audit_procedure_library` |
+| [Handover evidence](https://datacenterfieldguides.com/ai-auditor#handover) | Missing records, unresolved retests and acceptance contradictions | `audit_handover` |
+| [Shift exercise](https://datacenterfieldguides.com/ai-auditor#drill) | Three fictional, two-stage exercises with a debrief | `run_shift_drill` |
+| [Telemetry integrity](https://datacenterfieldguides.com/ai-auditor#telemetry) | Missing values, gaps, repeated measurements, clock evidence and original row numbers | `audit_telemetry` |
+| [CDU heat balance](https://datacenterfieldguides.com/ai-auditor#cdu) | Thermal duty, signed error, dew margin and approach against supplied limits | `audit_cdu_commissioning` |
+| [Corrosion reports](https://datacenterfieldguides.com/ai-auditor#corrosion) | Copper and silver pairing, units, blank records and comparable exposures | `review_corrosion_report` |
+| [CFD validation](https://datacenterfieldguides.com/ai-auditor#cfd) | Matched inlet errors, bias, MAE, RMSE, uncertainty and missing heights | `review_cfd_validation` |
+| [Site due diligence](https://datacenterfieldguides.com/ai-auditor#diligence) | Lowest traceable net IT limit, excluded evidence and unresolved dependencies | `review_site_capacity` |
+| [IDC intelligence](https://datacenterfieldguides.com/ai-auditor#idc) | Issuer events, matched CapEx periods and project phase evidence | `review_idc_evidence` |
 
 ## Bring your own data
 
 Use approved, redacted records. Each tool opens with a fictional example. Choose **Start blank** for a new review. Open a JSON input or download a header template for each table and import UTF-8 CSV. CSV imports replace the selected table. Loading CSV over an example or public snapshot clears those settings. Enter the required review parameters before running.
 
-- The [example files](examples/) include complete JSON inputs, separate settings and the corresponding CSV tables. [Download all examples](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-examples.zip).
+- The [example files](examples/) include complete JSON inputs, separate settings and the corresponding CSV tables. [Download all examples](https://datacenterfieldguides.com/downloads/ai-tools/dcfg-examples.zip).
 - Dates are inclusive. Use ISO 8601 timestamps with `Z` or an explicit offset. Supply units as labeled. Keep missing CSV cells empty and omit absent optional fields in JSON.
 - **Save inputs** retains a local copy for subsequent work. Reloading the page discards unsaved inputs. Excel includes the review queue and evidence tables. Findings CSV contains only the flags. JSON contains the report. Use **Print / PDF** for a short briefing.
 - A report keeps up to 10,000 entries per list and reports totals for larger sets. Printing shows up to 250 entries per list. Narrow the input to inspect further evidence. The browser accepts files up to 32 MiB. Tool-specific row limits also apply.
@@ -39,7 +41,7 @@ Use approved, redacted records. Each tool opens with a fictional example. Choose
 
 ## Install the plugin and skills
 
-The [portable plugin](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-field-tools.zip) includes ten skills and a bundled local MCP server. Node.js 20 or newer is required for the server. The [skills-only archive](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-skills.zip) contains the instructions and field references. For calculated results, connect the server or use the CLI.
+The [portable plugin](https://datacenterfieldguides.com/downloads/ai-tools/dcfg-field-tools.zip) includes ten skills and a bundled local MCP server. Node.js 20 or newer is required for the server. The [skills-only archive](https://datacenterfieldguides.com/downloads/ai-tools/dcfg-skills.zip) contains the instructions and field references. For calculated results, connect the server or use the CLI.
 
 For Codex clients with plugin marketplace support, use the repository as a marketplace.
 
@@ -55,17 +57,17 @@ Try “Use $dcfg-maintenance-window on the fictional bookings. What changes with
 The optional [skills CLI](https://github.com/vercel-labs/skills) v1.12.2 needs Node.js 22.20 or newer. Run the first command to list all ten skills. Use the second in the intended project directory to install just the maintenance check for Codex.
 
 ```sh
-npx skills@1.12.2 add https://dcfg-field-tools.geese1028.chatgpt.site --list
-npx skills@1.12.2 add https://dcfg-field-tools.geese1028.chatgpt.site --skill dcfg-maintenance-window -a codex
+npx skills@1.12.2 add https://datacenterfieldguides.com --list
+npx skills@1.12.2 add https://datacenterfieldguides.com --skill dcfg-maintenance-window -a codex
 ```
 
 You can also use `geese1028/datacenter-mcp` as the source. Each skill includes a fictional JSON input and a link to its browser tool. A skill alone provides instructions. Calculations use the free web app, CLI or local MCP server.
 
-The static [skill index](https://dcfg-field-tools.geese1028.chatgpt.site/.well-known/agent-skills/index.json) links to ten individual ZIP files with SHA-256 digests. [AI catalog](https://dcfg-field-tools.geese1028.chatgpt.site/.well-known/ai-catalog.json) and [llms.txt](https://dcfg-field-tools.geese1028.chatgpt.site/llms.txt) list the available reviews and installation options. To rebuild these files from a source checkout, run `npm run desktop` then `npm run discovery`. Only the local package runs an MCP server.
+The static [skill index](https://datacenterfieldguides.com/.well-known/agent-skills/index.json) links to ten individual ZIP files with SHA-256 digests. [AI catalog](https://datacenterfieldguides.com/.well-known/ai-catalog.json) and [llms.txt](https://datacenterfieldguides.com/llms.txt) list the available reviews and installation options. To rebuild these files from a source checkout, run `npm run desktop` then `npm run discovery`. Only the local package runs an MCP server.
 
 ### Desktop bundle
 
-For desktop clients that support [MCP Bundles](https://github.com/modelcontextprotocol/mcpb), open [dcfg-field-tools.mcpb](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/dcfg-field-tools.mcpb) using the client's local extension installer. Review the requested permissions before installing. The unsigned bundle contains the same local server as the plugin. Use one server installation per client. Download the [SHA-256 checksum](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/dcfg-field-tools.mcpb.sha256) and [server metadata](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/server.json) to verify the file. The separate skills package is optional.
+For desktop clients that support [MCP Bundles](https://github.com/modelcontextprotocol/mcpb), open [dcfg-field-tools.mcpb](https://datacenterfieldguides.com/downloads/ai-tools/dcfg-field-tools.mcpb) using the client's local extension installer. Review the requested permissions before installing. The unsigned bundle contains the same local server as the plugin. Use one server installation per client. Download the [SHA-256 checksum](https://datacenterfieldguides.com/downloads/ai-tools/dcfg-field-tools.mcpb.sha256) and [server metadata](https://datacenterfieldguides.com/downloads/ai-tools/server.json) to verify the file. The separate skills package is optional.
 
 Run `npm run desktop` in a development checkout to reproduce the bundle from the included server. This packaging step lists the available tools, prompts and example resources over local stdio.
 
@@ -130,6 +132,6 @@ The snapshot changes over time. It cannot establish what was known at a historic
 
 The app has no application analytics or database. Its host can receive ordinary page requests. Public loads and external links require a network connection. Review exported files before sharing. AI clients may send their inputs and results to their providers.
 
-To rebuild from source with development dependencies, run `npm ci` and `npm run release`. The release checks validate the file list, examples, public index, HTML script digest and test suite. [Download checksums](https://dcfg-field-tools.geese1028.chatgpt.site/SHA256SUMS.txt). Container users may build the included Dockerfile and run it with `docker run -i --rm <image>`.
+To rebuild from source with development dependencies, run `npm ci` and `npm run release`. The release checks validate the file list, examples, public index, HTML script digest and test suite. [Download checksums](https://datacenterfieldguides.com/downloads/ai-tools/SHA256SUMS.txt). Container users may build the included Dockerfile and run it with `docker run -i --rm <image>`.
 
 The code, public skill instructions and fictional examples are [MIT licensed](LICENSE). Third-party notices are included with the server and offline application. Commercial [Data Center Field Guides books](https://datacenterfieldguides.com/buy), illustrations and manuscripts remain copyright © 2026 Tristan Howard. All rights reserved. The tools distribute no book chapters, ebook files or commercial diagrams.

@@ -23,7 +23,7 @@ Close with remaining uncertainty and the smallest evidence request that would ch
 
 ## If you received only this file
 
-This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://dcfg-field-tools.geese1028.chatgpt.site/#library) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-procedure-library/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
+This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://datacenterfieldguides.com/ai-auditor#library) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-procedure-library/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
 
 One row per current document. One set of required types applies to all services. Each row uses one receiving role for every outgoing link. Include linked targets across services. List direct transfers as ID@revision. Records imported from the twelve-column register need controlled IDs and review dates.
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dcfg-field-tools",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Local tools for reviewing data center operations, measurements and project evidence.",
   "author": {"name":"Data Center Field Guides"},
   "repository": "https://github.com/geese1028/datacenter-mcp",

@@ -1,6 +1,6 @@
 {
   "name": "datacenter-mcp",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Ten free data center review tools for maintenance planning, telemetry, commissioning and due diligence. Offline HTML, CLI and local MCP.",
   "type": "module",
   "main": "index.js",
@@ -47,7 +47,7 @@
     "due-diligence"
   ],
   "author": "Tristan Wang (Data Center Field Guides)",
-  "homepage": "https://datacenterfieldguides.com",
+  "homepage": "https://datacenterfieldguides.com/ai-auditor",
   "repository": {
     "type": "git",
     "url": "https://github.com/geese1028/datacenter-mcp.git"

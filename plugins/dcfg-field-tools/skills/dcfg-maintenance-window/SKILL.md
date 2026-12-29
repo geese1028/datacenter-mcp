@@ -23,7 +23,7 @@ Close with remaining uncertainty and the smallest evidence request that would ch
 
 ## If you received only this file
 
-This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://dcfg-field-tools.geese1028.chatgpt.site/#window) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-maintenance-window/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
+This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://datacenterfieldguides.com/ai-auditor#window) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-maintenance-window/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
 
 Rows set priority. Each job needs every listed resource exclusively for its entire duration. Enter the earliest resource release deadline. Include closeout in the duration if it belongs in this window.
 

@@ -10,7 +10,7 @@ import { VERSION } from '../lib/core.js';
 const plugin = 'plugins/dcfg-field-tools';
 const entry = 'server/index.mjs';
 const repo = 'https://github.com/geese1028/datacenter-mcp';
-const website = 'https://dcfg-field-tools.geese1028.chatgpt.site/';
+const website = 'https://datacenterfieldguides.com/ai-auditor';
 const identifier = 'dcfg-field-tools';
 const name = identifier + '.mcpb';
 const dest = 'artifacts/';

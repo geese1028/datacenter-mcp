@@ -14,6 +14,8 @@ const manifest = json('package.json');
 const plugin = json(folder + '/plugin.json');
 assert.equal(manifest.version, VERSION);
 assert.equal(plugin.version, VERSION);
+assert.equal(manifest.homepage, 'https://datacenterfieldguides.com/ai-auditor');
+assert.equal(plugin.homepage, manifest.homepage);
 assert.equal(json('package-lock.json').packages[''].version, VERSION);
 assert.equal(json('.agents/plugins/marketplace.json').plugins[0].source.path, './' + folder);
 assert.deepEqual(json(folder + '/mcp.json').mcpServers['dcfg-field'].args, [
@@ -114,6 +116,7 @@ for (const t of tools) {
       'https://github.com/geese1028/datacenter-mcp/blob/main/' + dirSkill + '/references/input.md',
     ),
   );
+  assert.ok(body.includes(manifest.homepage + '#' + t.slug + ')'));
   assert.ok(body.includes(JSON.stringify(t.example, null, 2)));
   assert.ok(read(dirSkill + '/references/input.md').includes(JSON.stringify(t.example, null, 2)));
   for (const item of ['SKILL.md', 'references/input.md', 'agents/openai.yaml'])
@@ -122,6 +125,7 @@ for (const t of tools) {
 for (const path of files) {
   assert.ok(lstatSync(path).isFile(), 'Unexpected file type · ' + path);
   const content = read(path);
+  assert.ok(!content.includes('chatgpt' + '.site'), 'Non-canonical tools link in ' + path);
   assert.doesNotMatch(
     content,
     /\u0000|-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|(?:ghp_|gho_|github_pat_|sk-proj-)[A-Za-z0-9_-]{25,}|\/Users\/[^/]+\/|\/home\/[^/]+\/|[a-z]:\\Users\\[^\\]+\\/i,

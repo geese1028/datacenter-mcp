@@ -7,7 +7,9 @@ import { zipSync, unzipSync } from 'fflate';
 import { tools } from '../lib/catalog.js';
 import { VERSION } from '../lib/core.js';
 
-const origin = 'https://dcfg-field-tools.geese1028.chatgpt.site';
+const origin = 'https://datacenterfieldguides.com';
+const page = origin + '/ai-auditor';
+const downloads = origin + '/downloads/ai-tools';
 const repo = 'https://github.com/geese1028/datacenter-mcp';
 const out = 'artifacts/discovery/';
 const files = JSON.parse(
@@ -28,7 +30,7 @@ const skills = [],
 const serverFile = readFileSync('artifacts/server.json');
 const server = JSON.parse(serverFile);
 assert.equal(server.version, VERSION);
-assert.equal(server.websiteUrl, origin + '/');
+assert.equal(server.websiteUrl, page);
 assert.equal(
   server.packages[0].fileSha256,
   digest(readFileSync('artifacts/dcfg-field-tools.mcpb')),
@@ -37,7 +39,7 @@ assert.equal(skillPaths.length, tools.length);
 const prefix = 'urn:air:' + new URL(origin).hostname + ':';
 for (const tool of tools) {
   const matches = skillPaths.filter((path) =>
-    readFileSync(path, 'utf8').includes('/#' + tool.slug + ')'),
+    readFileSync(path, 'utf8').includes('/ai-auditor#' + tool.slug + ')'),
   );
   assert.equal(matches.length, 1, tool.name);
   const dir = dirname(matches[0]);
@@ -61,7 +63,7 @@ for (const tool of tools) {
   for (const [file, data] of Object.entries(unpacked)) assert.ok(content[file].equals(data));
   const path = 'skills/' + name + '.zip';
   write(path, bytes);
-  const url = origin + '/' + path;
+  const url = downloads + '/' + path;
   skills.push({ name, description, type: 'archive', url, digest: 'sha256:' + digest(bytes) });
   entries.push({
     identifier: prefix + name + ':skill',
@@ -74,8 +76,8 @@ for (const tool of tools) {
     '- [' +
       tool.title +
       '](' +
-      origin +
-      '/#' +
+      page +
+      '#' +
       tool.slug +
       ') ' +
       description +
@@ -91,7 +93,7 @@ entries.push({
   description: server.description,
   version: VERSION,
   type: 'application/agent-plugins+zip',
-  url: origin + '/dcfg-field-tools.zip',
+  url: downloads + '/dcfg-field-tools.zip',
 });
 json('.well-known/agent-skills/index.json', {
   $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
@@ -99,14 +101,14 @@ json('.well-known/agent-skills/index.json', {
 });
 json('.well-known/ai-catalog.json', {
   specVersion: '0.9',
-  host: { displayName: 'DCFG Field Tools', documentationUrl: repo + '#readme' },
+  host: { displayName: 'Data Center Field Guides', documentationUrl: page },
   entries,
 });
 write('server.json', serverFile);
 write(
   'llms.txt',
   [
-    '# DCFG Field Tools',
+    '# AI Tools | Data Center Field Guides',
     '',
     '> Ten free data center reviews with fictional exercises. Calculations run locally in a browser, CLI or MCP client.',
     '',
@@ -125,10 +127,10 @@ write(
       '/.well-known/agent-skills/index.json) Individual ZIP files with SHA-256 digests.',
     '- [AI catalog](' + origin + '/.well-known/ai-catalog.json) Skills and local plugin.',
     '- [MCP desktop metadata](' +
-      origin +
+      downloads +
       '/server.json) Local stdio package. The desktop bundle is unsigned.',
-    '- [Offline browser app](' + origin + '/dcfg-offline.zip) Extract and open the HTML file.',
-    '- [Fictional test files](' + origin + '/dcfg-examples.zip) JSON inputs and CSV samples.',
+    '- [Offline browser app](' + downloads + '/dcfg-offline.zip) Extract and open the HTML file.',
+    '- [Fictional test files](' + downloads + '/dcfg-examples.zip) JSON inputs and CSV samples.',
     '- [Release files and checksums](' + repo + '/releases/tag/v' + VERSION + ')',
     '',
     '## Public references',

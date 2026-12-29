@@ -23,7 +23,7 @@ Close with remaining uncertainty and the smallest evidence request that would ch
 
 ## If you received only this file
 
-This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://dcfg-field-tools.geese1028.chatgpt.site/#corrosion) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-corrosion-report/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
+This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://datacenterfieldguides.com/ai-auditor#corrosion) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-corrosion-report/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
 
 Use one row per co-located pair. Enter the lab’s final 30-day rates or measured films for exactly 30 days. Keep blanks separate. Supply your own exclusive upper bounds in Å per 30 days.
 
