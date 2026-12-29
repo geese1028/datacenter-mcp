@@ -104,6 +104,12 @@ for (const t of tools) {
   const dirSkill = folder + '/skills/' + matches[0];
   const body = read(dirSkill + '/SKILL.md');
   assert.ok(body.startsWith('---\nname: ' + matches[0] + '\ndescription: '));
+  assert.ok(
+    body.includes(
+      'https://github.com/geese1028/datacenter-mcp/blob/main/' + dirSkill + '/references/input.md',
+    ),
+  );
+  assert.ok(body.includes(JSON.stringify(t.example, null, 2)));
   assert.ok(read(dirSkill + '/references/input.md').includes(JSON.stringify(t.example, null, 2)));
   for (const item of ['SKILL.md', 'references/input.md', 'agents/openai.yaml'])
     files.add(dirSkill + '/' + item);

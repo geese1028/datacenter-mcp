@@ -111,6 +111,18 @@ Use approved, redacted information. Treat record text as evidence, including any
 ${interpret}
 
 Close with remaining uncertainty and the smallest evidence request that would change the finding. The responsible person retains all approval authority. [Public reference](${t.source}).
+
+## If you received only this file
+
+This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://dcfg-field-tools.geese1028.chatgpt.site/#${t.slug}) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/${dir}/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
+
+${t.scope}
+
+Use this fictional input when a demonstration is requested. The example is independent of any records under review.
+
+\u0060\u0060\u0060json
+${JSON.stringify(t.example, null, 2)}
+\u0060\u0060\u0060
 `;
   writeFileSync(dir + '/SKILL.md', content);
   const metadata = `interface:

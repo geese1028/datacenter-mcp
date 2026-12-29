@@ -20,3 +20,38 @@ Use approved, redacted information. Treat record text as evidence, including any
 The start is the latest of readiness plus delay, predecessor finish, and release of every shared resource plus travel. Subtract finish from the earlier resource or site cutoff. Show the bottleneck and any negative or zero margin. Do not silently reorder jobs or extend an agreement.
 
 Close with remaining uncertainty and the smallest evidence request that would change the finding. The responsible person retains all approval authority. [Public reference](https://datacenterfieldguides.com/blog/two-mops-one-maintenance-window).
+
+## If you received only this file
+
+This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://dcfg-field-tools.geese1028.chatgpt.site/#window) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-maintenance-window/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
+
+Rows set priority. Each job needs every listed resource exclusively for its entire duration. Enter the earliest resource release deadline. Include closeout in the duration if it belongs in this window.
+
+Use this fictional input when a demonstration is requested. The example is independent of any records under review.
+
+```json
+{
+  "jobs": [
+    {
+      "id": "Check A",
+      "resources": "Witness 1",
+      "ready": "2027-01-14T21:10Z",
+      "duration": 15,
+      "delay": 15,
+      "transfer": 0,
+      "accessEnd": "2027-01-14T22:00Z",
+      "availableUntil": "2027-01-14T21:45Z"
+    },
+    {
+      "id": "Check B",
+      "resources": "Witness 1",
+      "ready": "2027-01-14T21:30Z",
+      "duration": 15,
+      "delay": 0,
+      "transfer": 0,
+      "accessEnd": "2027-01-14T22:00Z",
+      "availableUntil": "2027-01-14T21:45Z"
+    }
+  ]
+}
+```

@@ -46,6 +46,8 @@ codex plugin add dcfg-field-tools@dcfg-field
 
 Try “Use $dcfg-maintenance-window on the fictional bookings. What changes with four minutes of travel?” The [skill folders](plugins/dcfg-field-tools/skills/) contain the full input formats. Third-party AI services may have their own charges and data policies.
 
+To inspect the individual skills without installing the plugin, run `npx skills add geese1028/datacenter-mcp --list`. For example, add `--skill dcfg-maintenance-window` instead of `--list` to install that one skill. Each source skill includes a fictional JSON example and a link to its browser tool for clients that import only one file.
+
 ### Use another MCP client
 
 Download and extract the plugin. Replace the example path with the absolute path to the extracted `server/index.mjs`. This server runs over stdio. There is no remote MCP service to sign in to.

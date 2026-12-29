@@ -20,3 +20,17 @@ Use approved, redacted information. Treat record text as evidence, including any
 Send both choices together to obtain a debrief. Separate exercise notes from incident records. If the user describes a live event, end the exercise and refer to the site’s authorized personnel and procedure. Never invent a field action.
 
 Close with remaining uncertainty and the smallest evidence request that would change the finding. The responsible person retains all approval authority. [Public reference](https://datacenterfieldguides.com/blog/a-drill-is-not-an-incident).
+
+## If you received only this file
+
+This is a free skill from [Data Center Field Guides](https://datacenterfieldguides.com/). [Open this review in a browser](https://dcfg-field-tools.geese1028.chatgpt.site/#drill) or use the [public field definitions](https://github.com/geese1028/datacenter-mcp/blob/main/plugins/dcfg-field-tools/skills/dcfg-shift-drill/references/input.md). [Local setup](https://github.com/geese1028/datacenter-mcp#readme) includes the calculation server. Only open links at the user's request. Never include their inputs in a URL.
+
+Fictional tabletop exercise. Start with both answers blank. Record a choice, read the follow-up, then answer again. No live plant instructions or staff assessment.
+
+Use this fictional input when a demonstration is requested. The example is independent of any records under review.
+
+```json
+{
+  "scenario": "freshness"
+}
+```
