@@ -1,0 +1,37 @@
+{
+  "cuLimit": 300,
+  "agLimit": 200,
+  "basis": "Example project brief R3",
+  "pairs": [
+    {
+      "batch": "A1",
+      "location": "Inlet A",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "unit": "Å/30d",
+      "cu": 205,
+      "ag": 125,
+      "lot": "Set 1",
+      "blankLot": "Set 1",
+      "cuBlank": 3,
+      "agBlank": 1,
+      "method": "Lab method A",
+      "treatment": "reported separately"
+    },
+    {
+      "batch": "A2",
+      "location": "Inlet A",
+      "start": "2027-02-01",
+      "end": "2027-03-03",
+      "unit": "nm/30d",
+      "cu": 24,
+      "ag": 21.6,
+      "lot": "Set 2",
+      "blankLot": "Set 2",
+      "cuBlank": 2,
+      "agBlank": 1,
+      "method": "Lab method A",
+      "treatment": "reported separately"
+    }
+  ]
+}

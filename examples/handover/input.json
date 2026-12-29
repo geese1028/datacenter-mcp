@@ -1,0 +1,43 @@
+{
+  "asOf": "2027-01-14",
+  "receiver": "Operations lead",
+  "items": [
+    {
+      "id": "H1",
+      "scope": "Alarm history export",
+      "critical": "blocking",
+      "expected": "R4",
+      "supplied": "R3",
+      "evidence": "Receipt 7",
+      "requiresTest": "yes",
+      "result": "unverified",
+      "decision": "accepted",
+      "authorization": "Record 1",
+      "owner": "Controls lead",
+      "due": "2027-01-10"
+    },
+    {
+      "id": "H2",
+      "scope": "Document index",
+      "critical": "routine",
+      "expected": "R2",
+      "supplied": "R2",
+      "evidence": "Register 9",
+      "requiresTest": "no",
+      "result": "out of scope",
+      "decision": "accepted",
+      "authorization": "Receipt 9",
+      "owner": "Custodian"
+    }
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "item": "H1",
+      "condition": "Time source unresolved",
+      "owner": "Controls lead",
+      "due": "2027-01-18",
+      "state": "reported fixed"
+    }
+  ]
+}

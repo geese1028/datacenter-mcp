@@ -1,0 +1,6 @@
+﻿"domain","amount","netFactor","other","status","basis","record","validFrom","validTo","sameCase"
+"Utility","50","0.8","2","tentative","Example conversion sheet","Record 1","2027-01-01","2027-12-31","yes"
+"Electrical","40","1","2","verified","Net IT from exercise","Record 2","2027-01-01","2027-12-31","yes"
+"Standby","36","1","2","verified","Net IT from exercise","Record 3","2027-01-01","2027-12-31","yes"
+"Cooling","31","1","2","verified","Net IT from exercise","Record 4","2027-01-01","2027-12-31","yes"
+"Space","37","1","2","verified","Net IT from exercise","Record 5","2027-01-01","2027-12-31","yes"

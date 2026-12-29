@@ -1,0 +1,31 @@
+{
+  "density": 1000,
+  "cp": 4.18,
+  "maxError": 5,
+  "minDewMargin": 3,
+  "maxApproach": 6,
+  "basis": "Fluid record 1",
+  "meter": "Cal set A",
+  "readings": [
+    {
+      "time": "2027-01-14T20:50:00Z",
+      "flow": 120,
+      "supply": 25,
+      "returnTemp": 35,
+      "power": 84,
+      "facilitySupply": 20,
+      "dewPoint": 17,
+      "steady": "yes"
+    },
+    {
+      "time": "2027-01-14T21:10:00Z",
+      "flow": 102,
+      "supply": 25,
+      "returnTemp": 34,
+      "power": 92,
+      "facilitySupply": 18,
+      "dewPoint": 23,
+      "steady": "yes"
+    }
+  ]
+}

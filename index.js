@@ -3,6 +3,8 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import fs from 'node:fs';
+import { registerReviews } from './lib/server.js';
+import { VERSION } from './lib/core.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,89 +14,113 @@ const __dirname = path.dirname(__filename);
 // Initialize MCP Server
 export const server = new McpServer({
   name: 'datacenter-auditor',
-  version: '1.0.1'
+  version: VERSION,
 });
 
 // Load Protocol Catalog
 const DATA_DIR = path.join(__dirname, 'data');
 const PROTOCOLS_JSON = path.join(DATA_DIR, 'protocols.json');
 
-export let protocols = [];
-try {
-  if (fs.existsSync(PROTOCOLS_JSON)) {
-    protocols = JSON.parse(fs.readFileSync(PROTOCOLS_JSON, 'utf-8'));
-  }
-} catch (e) {
-  // Silent fallback
-}
+// Distribution includes public titles and canonical URLs only.
+export const protocols = JSON.parse(fs.readFileSync(PROTOCOLS_JSON, 'utf-8')).map(({ title, url }) =>
+  Object.freeze({ title, url }),
+);
 
 export const DISCLAIMER = [
   `-------------------------------------------------------`,
-  `⚠️  ENGINEERING SAFETY DISCLAIMER:`,
+  `Engineering scope`,
   `This calculation and audit output is provided strictly for first-principles`,
   `theoretical modeling and peer review. It does not replace stamped drawings`,
-  `from a licensed Professional Engineer (PE) or OEM equipment submittals.`
+  `from a licensed Professional Engineer (PE) or OEM equipment submittals.`,
 ].join('\n');
 
 export const DEFECT_DATABASE = {
   'A-01': {
     title: 'Air Load Bank on Liquid Infrastructure',
-    severity: 'CATEGORY A - IMMEDIATE REJECTION',
-    trigger: 'Specifying resistive air heaters or air load banks for liquid-cooled NVL72 / GB200 infrastructure.',
-    consequence: 'Zero verification of coolant loop delta-T, pressure drop, flow balancing, or CDU response under load.',
-    mandate: 'Mandate hydraulic liquid load bank with flow balance and delta-T measurement at rack manifold.',
-    standards: 'ASHRAE TC 9.9 Thermal Guidelines for Liquid Cooling'
+    severity: 'CATEGORY A - PRIORITY REVIEW',
+    trigger:
+      'Specifying resistive air heaters or air load banks for liquid-cooled NVL72 / GB200 infrastructure.',
+    consequence:
+      'Zero verification of coolant loop delta-T, pressure drop, flow balancing, or CDU response under load.',
+    mandate: 'Ask which record demonstrates the liquid duty at the specified boundary.',
+    standards: 'ASHRAE TC 9.9 Thermal Guidelines for Liquid Cooling',
   },
   'A-04': {
     title: 'MOP Switching Without Defined Point of No Return (PONR)',
-    severity: 'CATEGORY A - IMMEDIATE REJECTION',
-    trigger: 'Execution of medium-voltage, low-voltage, or chilled water switching without declaring explicit PONR.',
-    consequence: 'Undefined operational state during mid-switching abort; risk of arc flash or catastrophic dual-bus outage.',
+    severity: 'CATEGORY A - PRIORITY REVIEW',
+    trigger:
+      'Execution of medium-voltage, low-voltage, or chilled water switching without declaring explicit PONR.',
+    consequence:
+      'Undefined operational state during mid-switching abort; risk of arc flash or catastrophic dual-bus outage.',
     mandate: 'Declare explicit PONR step before any irreversible switching operation begins.',
-    standards: 'NFPA 70E Standard for Electrical Safety in the Workplace'
+    standards: 'NFPA 70E Standard for Electrical Safety in the Workplace',
   },
   'A-05': {
     title: 'EOP With In-Band Troubleshooting',
-    severity: 'CATEGORY A - IMMEDIATE REJECTION',
-    trigger: 'Including diagnostic or root-cause troubleshooting steps inside an Emergency Operating Procedure.',
-    consequence: 'Operator distraction during critical incident; cascading failure while trying to diagnose root cause.',
-    mandate: 'Purge troubleshooting from EOP. EOP must contain ONLY deterministic state-restoration actions.',
-    standards: 'Uptime Institute Operational Sustainability Standard'
+    severity: 'CATEGORY A - PRIORITY REVIEW',
+    trigger:
+      'Including diagnostic or root-cause troubleshooting steps inside an Emergency Operating Procedure.',
+    consequence:
+      'Operator distraction during critical incident; cascading failure while trying to diagnose root cause.',
+    mandate:
+      'Have the procedure owner review the distinction between emergency stabilization and diagnosis.',
+    standards: 'Uptime Institute Operational Sustainability Standard',
   },
   'B-02': {
     title: 'Hydrostatic Test Without Independent Calibrated Relief Protection',
     severity: 'CATEGORY B - DEFICIENCY',
     trigger: 'Hydrostatic pressure test without independent calibrated pressure relief valve (PSV).',
-    consequence: 'Risk of hydraulic overpressurization, flange yield, or rupture under thermal fluid expansion.',
-    mandate: 'Install certified, calibrated PSV set to 1.1x test pressure before pressurization.',
-    standards: 'ASME B31.3 Process Piping Code'
+    consequence:
+      'Risk of hydraulic overpressurization, flange yield, or rupture under thermal fluid expansion.',
+    mandate: 'Ask the responsible engineer for the approved protection basis and calibration record.',
+    standards: 'ASME B31.3 Process Piping Code',
   },
   'B-04': {
     title: 'Missing Pre-Verified Back-Out Procedure',
     severity: 'CATEGORY B - DEFICIENCY',
-    trigger: 'MOP lacks an explicit step-by-step pre-verified back-out sequence for aborting before the PONR.',
-    consequence: 'Field switching technicians have no verified path to safe resting state when switching fails or stalls.',
+    trigger: 'The screen could not identify a back-out instruction. Check the controlled reference.',
+    consequence:
+      'Field switching technicians have no verified path to safe resting state when switching fails or stalls.',
     mandate: 'Include verified back-out steps with defined safe physical resting states.',
-    standards: 'NFPA 70E / Field Guide Vol 05: Run the Day'
+    standards: 'NFPA 70E / Field Guide Vol 05: Run the Day',
   },
   'B-05': {
     title: 'BMS Turnover Sign-off With Active Alarm Suppression',
     severity: 'CATEGORY B - DEFICIENCY',
-    trigger: 'Signing off BMS/EPMS turnover without auditing Shelved, Out-of-Service, or Forced-Manual point lists.',
-    consequence: 'Silent blind spots during commercial operation; suppressed alarms fail to notify staff of impending loss of redundancy.',
-    mandate: 'Audit database points; verify zero points are forced manual or shelved before turnover sign-off.',
-    standards: 'ISA-18.2 Management of Alarm Systems for the Process Industries'
+    trigger:
+      'Signing off BMS/EPMS turnover without auditing Shelved, Out-of-Service, or Forced-Manual point lists.',
+    consequence:
+      'Silent blind spots during commercial operation; suppressed alarms fail to notify staff of impending loss of redundancy.',
+    mandate: 'Obtain the suppression register and verify its scope, owner, expiry and authorization.',
+    standards: 'ISA-18.2 Management of Alarm Systems for the Process Industries',
   },
   'C-05': {
     title: 'Sequence-of-Events (SOE) Time Sync Unverified',
     severity: 'CATEGORY C - OBSERVATION',
-    trigger: 'Script does not verify IEEE 1588 PTP or NIST NTP millisecond synchronization across protective relays, PLC, and BMS recorders.',
-    consequence: 'Root cause forensics fail after multi-breaker trip; chronological order of events cannot be determined.',
-    mandate: 'Add hold point verifying time sync within +/- 1ms across all event recording devices prior to IST trip tests.',
-    standards: 'IEEE 1588 PTP / NIST NTP Standard'
-  }
+    trigger: 'The screen could not identify a clock synchronization reference.',
+    consequence:
+      'Root cause forensics fail after multi-breaker trip; chronological order of events cannot be determined.',
+    mandate: 'Request clock offset records and the project timing tolerance for each recording device.',
+    standards: 'IEEE 1588 PTP / NIST NTP Standard',
+  },
 };
 
+// Lexical triage can locate a candidate instruction, never prove that it works.
+function mentionsAction(text, keyword) {
+  const lines = text.split(/[\n.!?;]+/).filter((line) => keyword.test(line));
+  const negative =
+    /\b(?:missing|absent|omitted|pending|unknown|without|unavailable|undefined|tbd|none|todo|n\/a|not|lacks?|no)\b/i;
+  if (lines.some((line) => negative.test(line.replace(/\bpoint[- ]of[- ]no[- ]return\b/gi, 'PONR'))))
+    return false;
+  return lines.some(
+    (line) =>
+      line
+        .replace(keyword, '')
+        .trim()
+        .split(/\s+/)
+        .filter((w) => /[a-z0-9]/i.test(w)).length >= 3,
+  );
+}
 // -------------------------------------------------------------
 // CORE AUDIT / CALCULATION LOGIC
 // -------------------------------------------------------------
@@ -105,7 +131,9 @@ export function auditCommissioningScript({ script_text, commissioning_level = 'A
 
   // Check 1: Liquid vs Air Thermal Boundary (Rule 01)
   const hasLiquidTech = /\b(nvl72|gb200|liquid[- ]cooling|direct[- ]to[- ]chip)\b/i.test(script_text);
-  const hasAirLoad = /\b(air[- ]load[- ]banks?|resistive[- ]heaters?|air[- ]heaters?)\b/i.test(script_text);
+  const hasAirLoad = /\b(air[- ]load[- ]banks?|resistive[- ]heaters?|air[- ]heaters?)\b/i.test(
+    script_text,
+  );
   const hasLiquidLoad = /\bliquid[- ]load[- ]banks?\b/i.test(script_text);
 
   if (hasLiquidTech && hasAirLoad && !hasLiquidLoad) {
@@ -113,34 +141,34 @@ export function auditCommissioningScript({ script_text, commissioning_level = 'A
     findings.push({
       code: 'CAT-A-01',
       rule: 'Liquid vs. Air Thermal Boundary Violation (Rule 01)',
-      severity: 'CATEGORY A - IMMEDIATE REJECTION',
-      finding: 'Script specifies resistive air heaters or air load banks for liquid-cooled NVL72 / GB200 infrastructure without verified liquid load rejection.',
-      action: 'Refuse script. Mandate hydraulic liquid load bank with flow balance, delta-T measurement, and CDU step-transient verification at rack manifold.'
+      severity: 'CATEGORY A - PRIORITY REVIEW',
+      finding: 'Liquid cooling and air load terms appear together without a liquid load bank reference.',
+      action: 'Request the liquid-side duty record and review its measurement boundary.',
     });
   }
 
   // Check 2: MOP Governance - Point of No Return & Back-out (Rule 04)
   const isMOP = /\b(mop|method[- ]of[- ]procedure)\b/i.test(script_text);
   if (isMOP) {
-    const hasPONR = /\b(point[- ]of[- ]no[- ]return|ponr)\b/i.test(script_text);
+    const hasPONR = mentionsAction(script_text, /\b(point[- ]of[- ]no[- ]return|ponr)\b/i);
     if (!hasPONR) {
       isCategoryA = true;
       findings.push({
         code: 'CAT-A-04',
         rule: 'State-Machine Governance Missing PONR (Rule 04)',
-        severity: 'CATEGORY A - IMMEDIATE REJECTION',
-        finding: 'MOP alters redundancy or performs switching without declaring an explicit Point of No Return (PONR).',
-        action: 'Halt approval. Require explicit step identifying the exact physical switching action after which restoration must proceed forward rather than backward.'
+        severity: 'CATEGORY A - PRIORITY REVIEW',
+        finding: 'The screen could not identify an affirmative Point of No Return (PONR) instruction.',
+        action: 'Refer the decision boundary and recovery reference to the authorized reviewer.',
       });
     }
-    const hasBackout = /\b(back-?out|abort|rollback)\b/i.test(script_text);
+    const hasBackout = mentionsAction(script_text, /\b(back[- ]?out|roll[- ]?back)\b/i);
     if (!hasBackout) {
       findings.push({
         code: 'CAT-B-04',
         rule: 'Missing Pre-Verified Back-Out Procedure (Rule 04)',
         severity: 'CATEGORY B - DEFICIENCY',
-        finding: 'MOP lacks an explicit step-by-step pre-verified back-out sequence for aborting before the PONR.',
-        action: 'Include verified back-out steps with defined safe physical resting states.'
+        finding: 'The screen could not identify a back-out instruction. Check the controlled reference.',
+        action: 'Include verified back-out steps with defined safe physical resting states.',
       });
     }
   }
@@ -148,15 +176,20 @@ export function auditCommissioningScript({ script_text, commissioning_level = 'A
   // Check 3: EOP Troubleshooting Prohibition (Rule 04)
   const isEOP = /\b(eop|emergency[- ]operating[- ]procedure)\b/i.test(script_text);
   if (isEOP) {
-    const hasTroubleshooting = /\b(troubleshoot(?:ing)?|diagnos(?:e|ing)\s+root\s+cause|inspect\s+circuit\s+board)\b/i.test(script_text);
+    const hasTroubleshooting =
+      /\b(troubleshoot(?:ing)?|diagnos(?:e|ing)\s+root\s+cause|inspect\s+circuit\s+board)\b/i.test(
+        script_text,
+      );
     if (hasTroubleshooting) {
       isCategoryA = true;
       findings.push({
         code: 'CAT-A-05',
         rule: 'EOP Boundary Violation: In-Band Troubleshooting (Rule 04)',
-        severity: 'CATEGORY A - IMMEDIATE REJECTION',
-        finding: 'Emergency Operating Procedure contains diagnostic or troubleshooting steps during active fault stabilization.',
-        action: 'Purge troubleshooting from EOP. EOP must contain ONLY deterministic state-restoration actions.'
+        severity: 'CATEGORY A - PRIORITY REVIEW',
+        finding:
+          'Emergency and diagnostic keywords appear together. Verify the context, including prohibitions.',
+        action:
+          'Have the procedure owner review the distinction between emergency stabilization and diagnosis.',
       });
     }
   }
@@ -172,8 +205,9 @@ export function auditCommissioningScript({ script_text, commissioning_level = 'A
           code: 'CAT-B-02',
           rule: 'Hydrostatic Test Missing Overpressure Relief Protection (Rule 02)',
           severity: 'CATEGORY B - DEFICIENCY',
-          finding: 'Pressure testing procedure does not explicitly verify calibrated pressure relief valve (PSV) installation.',
-          action: 'Install certified, calibrated PSV set to 1.1x test pressure before pressurization.'
+          finding: 'The pressure test text has no identifiable relief reference.',
+          action:
+            'Ask the responsible engineer for the approved protection basis and calibration record.',
         });
       }
     }
@@ -181,7 +215,9 @@ export function auditCommissioningScript({ script_text, commissioning_level = 'A
 
   // Check 5: BMS / Alarm Integrity & Clock Synchronization (Rule 05)
   if (commissioning_level === 'L4' || commissioning_level === 'L5' || commissioning_level === 'ALL') {
-    const isTurnoverOrIST = /\b(handover|turnover|ist|integrated[- ]systems?[- ]test(?:ing)?)\b/i.test(script_text);
+    const isTurnoverOrIST = /\b(handover|turnover|ist|integrated[- ]systems?[- ]test(?:ing)?)\b/i.test(
+      script_text,
+    );
     if (isTurnoverOrIST) {
       const hasTimeSync = /\b(ntp|ptp|clock[- ]sync)\b/i.test(script_text);
       if (!hasTimeSync) {
@@ -189,8 +225,9 @@ export function auditCommissioningScript({ script_text, commissioning_level = 'A
           code: 'CAT-C-05',
           rule: 'Sequence-of-Events (SOE) Time Sync Unverified (Rule 05)',
           severity: 'CATEGORY C - OBSERVATION',
-          finding: 'Script does not verify IEEE 1588 PTP or NIST NTP millisecond synchronization across protective relays, PLC, and BMS recorders.',
-          action: 'Add hold point verifying time sync within +/- 1ms across all event recording devices prior to IST trip tests.'
+          finding: 'The screen could not identify a clock synchronization reference.',
+          action:
+            'Request clock offset records and the project timing tolerance for each recording device.',
         });
       }
       const hasAlarmAudit = /\b(shelved|forced|out[- ]of[- ]service)\b/i.test(script_text);
@@ -199,14 +236,24 @@ export function auditCommissioningScript({ script_text, commissioning_level = 'A
           code: 'CAT-B-05',
           rule: 'BMS Alarm Suppression Audit Missing (Rule 05)',
           severity: 'CATEGORY B - DEFICIENCY',
-          finding: 'Script accepts overall BMS green status without querying the database for Shelved, Out-of-Service, or Forced-Manual points.',
-          action: 'Audit database points; verify zero points are forced manual or shelved before turnover sign-off.'
+          finding: 'The screen could not identify a reference to suppressed or overridden points.',
+          action:
+            'Obtain the suppression register and verify its scope, owner, expiry and authorization.',
         });
       }
     }
   }
 
-  const verdict = isCategoryA ? 'REJECTED - CATEGORY A FATAL FLAW DETECTED' : (findings.length > 0 ? 'CONDITIONAL - DEFICIENCIES REQUIRE REVISION' : 'PASSED - DETERMINISTIC CRITERIA MET');
+  const verdict = isCategoryA
+    ? 'PRIORITY REVIEW - CATEGORY A FLAG'
+    : findings.length
+      ? 'REVIEW REQUIRED - POSSIBLE EVIDENCE GAPS'
+      : script_text.trim().length < 60 ||
+          !/\b(mop|sop|eop|ist|turnover|handover|method of procedure|standard operating procedure|emergency operating procedure)\b/i.test(
+            script_text,
+          )
+        ? 'INSUFFICIENT EVIDENCE - SUPPLY THE CONTROLLED PROCEDURE'
+        : 'NO KEYWORD FLAGS - HUMAN REVIEW REQUIRED';
 
   const report = [
     `=======================================================`,
@@ -215,65 +262,68 @@ export function auditCommissioningScript({ script_text, commissioning_level = 'A
     `Commissioning Level : ${commissioning_level}`,
     `Audit Verdict       : ${verdict}`,
     `Total Findings      : ${findings.length}`,
-    `Category A Blocker  : ${isCategoryA ? 'YES - STOP WORK MANDATED' : 'NONE'}`,
+    `Category A flag     : ${isCategoryA ? 'YES - REFER TO THE RESPONSIBLE REVIEWER' : 'NONE'}`,
     `-------------------------------------------------------`,
-    ...findings.map((f, i) => `[${i + 1}] ${f.severity}\n    Code   : ${f.code}\n    Rule   : ${f.rule}\n    Finding: ${f.finding}\n    Action : ${f.action}\n`),
+    ...findings.map(
+      (f, i) =>
+        `[${i + 1}] ${f.severity}\n    Code   : ${f.code}\n    Rule   : ${f.rule}\n    Finding: ${f.finding}\n    Action : ${f.action}\n`,
+    ),
     `-------------------------------------------------------`,
-    `Reference Standards: ASME B31.3 | NFPA 70E | ASHRAE Guideline 0 | ANSI/ISA-71.04-2013 | ISO-8528-1`,
-    `Ground Truth Protocols: https://datacenterfieldguides.com/SKILL.md`,
-    DISCLAIMER
+    `Keyword screening only. No authorization, safety determination or compliance assessment.`,
+    `Public resources: https://datacenterfieldguides.com/SKILL.md`,
+    DISCLAIMER,
   ].join('\n');
 
   return { report, findings, isCategoryA, verdict };
 }
 
-export function verifyHydraulicBoundary({ heat_load_kw, delta_t_c, coolant_type = 'pg25', measured_flow_lpm, supply_temp_c }) {
+export function verifyHydraulicBoundary({
+  heat_load_kw,
+  delta_t_c,
+  coolant_type = 'pg25',
+  measured_flow_lpm,
+  supply_temp_c,
+}) {
   const fluidProps = {
     water: { cp: 4.18, rho: 994, name: 'Deionized / Treated Water' },
-    pg25:  { cp: 3.96, rho: 1022, name: '25% Propylene Glycol (PG25)' },
-    pg30:  { cp: 3.88, rho: 1028, name: '30% Propylene Glycol (PG30)' },
-    eg25:  { cp: 3.85, rho: 1035, name: '25% Ethylene Glycol (EG25)' }
+    pg25: { cp: 3.96, rho: 1022, name: '25% Propylene Glycol (PG25)' },
+    pg30: { cp: 3.88, rho: 1028, name: '30% Propylene Glycol (PG30)' },
+    eg25: { cp: 3.85, rho: 1035, name: '25% Ethylene Glycol (EG25)' },
   };
 
-  const prop = fluidProps[coolant_type] || fluidProps.pg25;
+  if (
+    !Object.hasOwn(fluidProps, coolant_type) ||
+    ![heat_load_kw, delta_t_c].every((v) => Number.isFinite(v) && v > 0) ||
+    (measured_flow_lpm !== undefined &&
+      (!Number.isFinite(measured_flow_lpm) || measured_flow_lpm < 0)) ||
+    (supply_temp_c !== undefined && !Number.isFinite(supply_temp_c))
+  )
+    throw new RangeError('Check fluid, load, temperature rise and readings.');
+  const prop = fluidProps[coolant_type];
   const massFlow_kg_s = heat_load_kw / (prop.cp * delta_t_c);
   const volFlow_m3_s = massFlow_kg_s / prop.rho;
   const req_lpm = volFlow_m3_s * 1000 * 60;
   const req_gpm = req_lpm * 0.264172;
 
-  const notes = [];
+  if (![req_lpm, req_gpm, massFlow_kg_s].every((v) => Number.isFinite(v) && v > 0))
+    throw new RangeError('Inputs outside the supported flow range.');
+  const notes = [
+    'Fluid properties are illustrative constants. Use project fluid data at the test temperature and verify the liquid share independently.',
+  ];
   let flowVerdict = 'THEORETICAL REQUIREMENT CALCULATED';
   if (measured_flow_lpm !== undefined) {
-    const flowRatio = measured_flow_lpm / req_lpm;
-    if (flowRatio < 0.95) {
-      flowVerdict = 'DEFICIENT: MEASURED FLOW BELOW REQUIRED THERMAL REJECTION CAPACITY';
-      notes.push(`CRITICAL: Measured flow (${measured_flow_lpm.toFixed(1)} LPM) is ${(100 - flowRatio * 100).toFixed(1)}% below required (${req_lpm.toFixed(1)} LPM) for ${heat_load_kw} kW at ΔT=${delta_t_c}°C.`);
-    } else if (flowRatio > 1.30) {
-      flowVerdict = 'EXCESSIVE FLOW: POTENTIAL EROSION & HYDRAULIC INEFFICIENCY';
-      notes.push(`WARNING: Measured flow exceeds requirement by ${((flowRatio - 1) * 100).toFixed(1)}%. Check pipe fluid velocity (keep < 2.0 m/s).`);
-    } else {
-      flowVerdict = 'COMPLIANT: FLOW MEETS THERMAL ENVELOPE';
-      notes.push(`OPTIMAL: Measured flow matches required thermal envelope within ${(Math.abs(flowRatio - 1) * 100).toFixed(1)}% tolerance.`);
-    }
+    const deviation = 100 * (measured_flow_lpm / req_lpm - 1);
+    if (!Number.isFinite(deviation)) throw new RangeError('Inputs outside the supported flow range.');
+    flowVerdict = 'MEASURED DIFFERENCE ' + deviation.toFixed(2) + '% OF CALCULATED FLOW';
+    notes.push('Check measurement uncertainty, bypasses, actual heat pickup and project tolerances.');
   }
 
-  let ashraeClass = 'UNSPECIFIED (NO SUPPLY TEMP PROVIDED)';
+  // Kept for existing clients. A single water reading cannot identify an equipment class.
+  const ashraeClass = 'UNDETERMINED';
   if (supply_temp_c !== undefined) {
-    if (supply_temp_c < 2) {
-      ashraeClass = 'BELOW ASHRAE ENVELOPE (< 2°C) - CONDENSATION & FREEZING RISK';
-      notes.push(`CRITICAL: Supply coolant temperature (${supply_temp_c}°C) is below ASHRAE liquid cooling minimum envelope (2°C). Risk of whitespace condensation and freezing.`);
-    } else if (supply_temp_c <= 17) {
-      ashraeClass = 'W1 / W17 (2°C - 17°C, typical chilled water system)';
-    } else if (supply_temp_c <= 27) {
-      ashraeClass = 'W2 / W27 (17°C - 27°C, cooling tower with chiller trim or dry cooler)';
-    } else if (supply_temp_c <= 32) {
-      ashraeClass = 'W3 / W32 (27°C - 32°C, direct dry-cooler heat rejection / economizer)';
-    } else if (supply_temp_c <= 45) {
-      ashraeClass = 'W4 / W45 (32°C - 45°C, warm water / heat reuse class)';
-    } else {
-      ashraeClass = 'W5 / W+ (> 45°C, extreme warm water) - RISK OF HARDWARE THERMAL TRIP';
-      notes.push(`CRITICAL: Supply coolant temperature (${supply_temp_c}°C) exceeds ASHRAE W4 (45°C). Requires specialized high-temperature IT equipment qualification.`);
-    }
+    notes.push(
+      'Compare with the equipment qualification, fluid freeze point and local dew point. Supply temperature alone cannot determine an equipment class.',
+    );
   }
 
   const output = [
@@ -286,40 +336,49 @@ export function verifyHydraulicBoundary({ heat_load_kw, delta_t_c, coolant_type 
     `Required Mass Flow    : ${massFlow_kg_s.toFixed(3)} kg/s`,
     `Required Flow (LPM)   : ${req_lpm.toFixed(1)} LPM`,
     `Required Flow (GPM)   : ${req_gpm.toFixed(1)} GPM`,
-    supply_temp_c !== undefined ? `Supply Temperature    : ${supply_temp_c.toFixed(1)} °C (${ashraeClass})` : '',
+    supply_temp_c !== undefined
+      ? `Supply Temperature    : ${supply_temp_c.toFixed(1)} °C (${ashraeClass})`
+      : '',
     measured_flow_lpm !== undefined ? `Measured Flow Rate    : ${measured_flow_lpm.toFixed(1)} LPM` : '',
     `Hydraulic Verdict     : ${flowVerdict}`,
     `-------------------------------------------------------`,
-    ...notes.map(n => `- ${n}`),
+    ...notes.map((n) => `- ${n}`),
     `-------------------------------------------------------`,
     `Field Guide Reference: https://datacenterfieldguides.com/blog/nvl72-liquid-load-bank-testing-guide`,
-    DISCLAIMER
-  ].filter(Boolean).join('\n');
+    DISCLAIMER,
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   return { output, req_lpm, req_gpm, massFlow_kg_s, flowVerdict, ashraeClass, notes };
 }
 
 export function calculatePipeFrictionLoss({ flow_lpm, pipe_dn, pipe_length_m, coolant_type = 'pg25' }) {
   const dnMap = {
-    DN25: 0.0260,
-    DN32: 0.0350,
-    DN40: 0.0410,
+    DN25: 0.026,
+    DN32: 0.035,
+    DN40: 0.041,
     DN50: 0.0525,
-    DN65: 0.0630,
-    DN80: 0.0780,
-    DN100: 0.1023
+    DN65: 0.063,
+    DN80: 0.078,
+    DN100: 0.1023,
   };
 
   const fluidProps = {
     water: { rho: 994, mu: 0.00072, name: 'Water' },
-    pg25:  { rho: 1022, mu: 0.00220, name: 'PG25 (25% Propylene Glycol)' },
-    pg30:  { rho: 1028, mu: 0.00280, name: 'PG30 (30% Propylene Glycol)' },
-    eg25:  { rho: 1035, mu: 0.00190, name: 'EG25 (25% Ethylene Glycol)' }
+    pg25: { rho: 1022, mu: 0.0022, name: 'PG25 (25% Propylene Glycol)' },
+    pg30: { rho: 1028, mu: 0.0028, name: 'PG30 (30% Propylene Glycol)' },
+    eg25: { rho: 1035, mu: 0.0019, name: 'EG25 (25% Ethylene Glycol)' },
   };
 
-  const d = dnMap[pipe_dn];
+  const d = Object.hasOwn(dnMap, pipe_dn) ? dnMap[pipe_dn] : undefined;
   if (!d) throw new Error(`Unknown pipe diameter DN: ${pipe_dn}`);
-  const fluid = fluidProps[coolant_type] || fluidProps.pg25;
+  if (
+    !Object.hasOwn(fluidProps, coolant_type) ||
+    ![flow_lpm, pipe_length_m].every((v) => Number.isFinite(v) && v > 0)
+  )
+    throw new RangeError('Supply positive flow, pipe length and a supported fluid.');
+  const fluid = fluidProps[coolant_type];
   const q_m3_s = flow_lpm / (1000 * 60);
   const area = Math.PI * Math.pow(d / 2, 2);
   const velocity = q_m3_s / area;
@@ -329,31 +388,29 @@ export function calculatePipeFrictionLoss({ flow_lpm, pipe_dn, pipe_length_m, co
   let f;
   let flowRegime;
   if (reynolds < 2300) {
-    f = 64 / Math.max(reynolds, 1);
+    f = 64 / reynolds;
     flowRegime = 'Laminar (Re < 2,300)';
   } else {
-    flowRegime = 'Turbulent (Re >= 2,300)';
+    flowRegime = reynolds < 4000 ? 'Transitional, estimate only' : 'Turbulent';
     const term1 = roughness / (3.7 * d);
     const term2 = 5.74 / Math.pow(reynolds, 0.9);
     f = 0.25 / Math.pow(Math.log10(term1 + term2), 2);
   }
 
-  const delta_p_pa = f * (pipe_length_m / d) * (fluid.rho * Math.pow(velocity, 2) / 2);
+  const delta_p_pa = f * (pipe_length_m / d) * ((fluid.rho * Math.pow(velocity, 2)) / 2);
   const delta_p_kpa = delta_p_pa / 1000;
   const delta_p_psi = delta_p_kpa * 0.145038;
 
-  const warnings = [];
-  let velocityStatus = 'OPTIMAL ENVELOPE (0.8 - 2.0 m/s)';
-  if (velocity > 3.0) {
-    velocityStatus = 'EXCESSIVE VELOCITY - SEVERE EROSION RISK';
-    warnings.push(`CRITICAL: Velocity (${velocity.toFixed(2)} m/s) exceeds 3.0 m/s threshold. Mandatory pipe upsizing required to prevent copper tube erosion-corrosion and excessive pump head.`);
-  } else if (velocity > 2.0) {
-    velocityStatus = 'HIGH VELOCITY (> 2.0 m/s)';
-    warnings.push(`WARNING: Fluid velocity (${velocity.toFixed(2)} m/s) is elevated. Acceptable for short jumpers, but upsizing recommended for distribution headers.`);
-  } else if (velocity < 0.5) {
-    velocityStatus = 'LOW VELOCITY (< 0.5 m/s)';
-    warnings.push(`CAUTION: Fluid velocity (${velocity.toFixed(2)} m/s) is below 0.5 m/s. Risk of particulate sedimentation and glycol stratification.`);
-  }
+  if (![f, velocity, reynolds, delta_p_kpa, delta_p_psi].every((v) => Number.isFinite(v) && v > 0))
+    throw new RangeError('Inputs outside the supported pipe range.');
+  const velocityStatus = 'COMPARE WITH PROJECT LIMITS';
+  const warnings = [
+    'Illustrative internal diameter, fluid properties and 0.015 mm roughness. Verify with the actual material, wall schedule and temperature. Straight pipe only. Excludes fittings and equipment.',
+  ];
+  if (reynolds >= 2300 && reynolds < 4000)
+    warnings.push(
+      'High uncertainty in transitional flow. Do not use the turbulent approximation as a design value.',
+    );
 
   const report = [
     `=======================================================`,
@@ -368,44 +425,47 @@ export function calculatePipeFrictionLoss({ flow_lpm, pipe_dn, pipe_length_m, co
     `Darcy Friction Factor : ${f.toFixed(4)}`,
     `Pressure Drop (ΔP)    : ${delta_p_kpa.toFixed(2)} kPa (${delta_p_psi.toFixed(2)} psi)`,
     `-------------------------------------------------------`,
-    ...(warnings.length > 0 ? warnings.map(w => `- ${w}`) : ['- Flow velocity and pressure gradient are within optimal design envelope.']),
+    ...(warnings.length > 0
+      ? warnings.map((w) => `- ${w}`)
+      : ['- Compare with project and equipment limits. Excludes fittings and other local losses.']),
     `-------------------------------------------------------`,
-    `Governing Derivations: https://datacenterfieldguides.com/blog/01-marketing-multiples-are-not-flow`,
-    DISCLAIMER
+    `Related reading: https://datacenterfieldguides.com/blog/marketing-multiples-are-not-flow`,
+    DISCLAIMER,
   ].join('\n');
 
   return { report, velocity, reynolds, delta_p_kpa, delta_p_psi, f, warnings };
 }
 
 export function searchFieldProtocols({ query }) {
-  const qLower = query.toLowerCase();
-  const terms = qLower.split(/\s+/).filter(t => t.length > 2);
-
-  const matches = protocols.filter(p => {
-    const haystack = (p.id + ' ' + p.topic + ' ' + p.standard + ' ' + p.summary).toLowerCase();
-    return terms.some(t => haystack.includes(t));
-  });
-
-  if (matches.length === 0) {
-    return {
-      text: `No direct matches found for "${query}" in the active protocol index.\nBrowse all engineering protocols online at: https://datacenterfieldguides.com/SKILL.md`,
-      matches: []
-    };
-  }
-
-  const result = [
-    `Found ${matches.length} protocol standards matching "${query}":`,
-    `=======================================================`,
-    ...matches.map((m) => `[${m.id}] ${m.topic} (${m.standard})\n  Formula : ${m.formula}\n  Summary : ${m.summary}\n`),
-    `=======================================================`,
-    `Complete unredacted chapters & field case studies: https://datacenterfieldguides.com`,
-    DISCLAIMER
+  const terms = [
+    ...new Set(
+      query
+        .toLowerCase()
+        .trim()
+        .split(/[^a-z0-9]+/)
+        .filter((t) => t.length > 1),
+    ),
+  ];
+  const ranked = protocols
+    .map((record) => {
+      const content = (record.title + ' ' + record.url.split('/').at(-1)).toLowerCase();
+      const score = terms.reduce((n, t) => n + Number(content.includes(t)), 0);
+      return { record, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+  const matches = ranked.slice(0, 10).map((x) => x.record);
+  const text = [
+    ranked.length + ' public title matches. Showing ' + matches.length + '.',
+    ...matches.map((m) => m.title + ' · ' + m.url),
+    'Public references only. Confirm applicability and source dates. https://datacenterfieldguides.com/llms.txt',
   ].join('\n');
-
-  return { text: result, matches };
+  return { text, matches };
 }
 
 export function classifyCorrosionSeverity({ copper_angstroms_30d, silver_angstroms_30d }) {
+  if (![copper_angstroms_30d, silver_angstroms_30d].every((v) => Number.isFinite(v) && v >= 0))
+    throw new RangeError('Paired nonnegative rates required.');
   let cuLevel = 'G1';
   if (copper_angstroms_30d >= 2000) cuLevel = 'GX';
   else if (copper_angstroms_30d >= 1000) cuLevel = 'G3';
@@ -419,44 +479,31 @@ export function classifyCorrosionSeverity({ copper_angstroms_30d, silver_angstro
   const rank = { G1: 1, G2: 2, G3: 3, GX: 4 };
   const overallLevel = rank[cuLevel] >= rank[agLevel] ? cuLevel : agLevel;
 
-  const levelDescriptions = {
-    G1: 'G1 (Mild) - Well-controlled environment. Mandatory for RoHS lead-free solder.',
-    G2: 'G2 (Moderate) - Corrosion measurable. Solder creep corrosion risk on fine-pitch components (DIMM, PCIe sockets).',
-    G3: 'G3 (Harsh) - High probability of electronic failure due to silver sulfide (Ag2S) or copper sulfide growth.',
-    GX: 'GX (Severe) - Extreme environmental degradation. Rapid failure of electronics; requires immediate chemical gas-phase filtration.'
-  };
-
-  const isWarrantySafe = overallLevel === 'G1';
-
   const output = [
     `=======================================================`,
-    `ANSI/ISA-71.04-2013 CORROSION REACTIVITY AUDIT REPORT`,
+    `ILLUSTRATIVE CORROSION RATE SCREEN`,
     `=======================================================`,
     `Copper (Cu) Rate     : ${copper_angstroms_30d} Å / 30 days (Classification: Level ${cuLevel})`,
     `Silver (Ag) Rate     : ${silver_angstroms_30d} Å / 30 days (Classification: Level ${agLevel})`,
-    `Overall Environment  : Level ${overallLevel}`,
-    `Description          : ${levelDescriptions[overallLevel]}`,
-    `RoHS Compliance      : ${isWarrantySafe ? 'COMPLIANT (Meets OEM Warranty Requirements)' : 'NON-COMPLIANT (Hardware Warranty at Risk)'}`,
-    `-------------------------------------------------------`,
-    isWarrantySafe 
-      ? 'RECOMMENDATION: Maintain positive pressurization and replace chemical filters per regular schedule.'
-      : 'MANDATORY ACTION: Deploy chemical gas-phase filtration (deep-bed carbon/permanganate) immediately to bring environment under G1 (< 300 Å Cu, < 200 Å Ag).',
+    `Higher rate band     : Level ${overallLevel}`,
+    'Rate screen only. No warranty, compliance or site acceptance conclusion.',
+    'Check the paired lab records, exposure, field blanks and applicable specification.',
     `-------------------------------------------------------`,
     `Handbook Reference: https://datacenterfieldguides.com/blog/data-center-corrosion-coupon-isa-71-04-guide`,
-    DISCLAIMER
+    DISCLAIMER,
   ].join('\n');
 
-  return { output, cuLevel, agLevel, overallLevel, isWarrantySafe };
+  return { output, cuLevel, agLevel, overallLevel, isWarrantySafe: null };
 }
 
 export function lookupDefectCode({ defect_code }) {
   const cleanCode = defect_code.toUpperCase().replace(/^CAT-/, '').trim();
-  const found = DEFECT_DATABASE[cleanCode] || DEFECT_DATABASE[defect_code];
+  const found = Object.hasOwn(DEFECT_DATABASE, cleanCode) ? DEFECT_DATABASE[cleanCode] : null;
 
   if (!found) {
     return {
-      text: `Defect code "${defect_code}" not found in quick table. Refer to the complete defect taxonomy in Volume 07: Refuse the Handover: https://datacenterfieldguides.com/SKILL.md`,
-      found: null
+      text: `Defect code "${defect_code}" not found in quick table. Review the public index at https://datacenterfieldguides.com/SKILL.md`,
+      found: null,
     };
   }
 
@@ -468,10 +515,10 @@ export function lookupDefectCode({ defect_code }) {
     `Severity    : ${found.severity}`,
     `Trigger     : ${found.trigger}`,
     `Consequence : ${found.consequence}`,
-    `Mandate     : ${found.mandate}`,
-    `Standards   : ${found.standards}`,
+    `Review      : ${found.mandate}`,
+    `Context     : ${found.standards}`,
     `=======================================================`,
-    DISCLAIMER
+    DISCLAIMER,
   ].join('\n');
 
   return { text: report, found };
@@ -484,101 +531,157 @@ export function lookupDefectCode({ defect_code }) {
 // TOOL 1: Audit Commissioning Script
 server.tool(
   'audit_commissioning_script',
-  'Audits a data center commissioning script (MOP, SOP, EOP, or IST Level 1-5) against deterministic physical boundary rules and safety gates.',
+  'Locate possible evidence gaps in a redacted commissioning script by English keywords. No approval or safety decision.',
   {
-    script_text: z.string().describe('The raw text of the MOP, SOP, EOP or commissioning script to audit'),
-    commissioning_level: z.enum(['L1', 'L2', 'L3', 'L4', 'L5', 'ALL']).optional().default('ALL').describe('Commissioning level being executed (L1 Factory, L2 Quality/Receipt, L3 Component/PFT, L4 System/FPT, L5 Integrated IST)')
+    script_text: z
+      .string()
+      .max(250000)
+      .describe('The redacted text of the MOP, SOP, EOP or commissioning script to audit'),
+    commissioning_level: z
+      .enum(['L1', 'L2', 'L3', 'L4', 'L5', 'ALL'])
+      .optional()
+      .default('ALL')
+      .describe(
+        'Commissioning level being executed (L1 Factory, L2 Quality/Receipt, L3 Component/PFT, L4 System/FPT, L5 Integrated IST)',
+      ),
   },
   async ({ script_text, commissioning_level }) => {
     const { report } = auditCommissioningScript({ script_text, commissioning_level });
     return {
-      content: [{ type: 'text', text: report }]
+      content: [{ type: 'text', text: report }],
     };
-  }
+  },
 );
 
 // TOOL 2: Verify Hydraulic Boundary
 server.tool(
   'verify_hydraulic_boundary',
-  'Calculates required coolant flow rate, mass balance, heat removal capacity, and ASHRAE Liquid Cooling Class compliance for AI compute racks (e.g., NVIDIA GB200 NVL72).',
+  'Estimate coolant flow for a liquid duty and temperature rise using illustrative fluid data. Equipment class remains undetermined.',
   {
-    heat_load_kw: z.number().describe('Total heat load to be rejected via liquid loop in kW (e.g. 132 for NVL72)'),
-    delta_t_c: z.number().describe('Coolant temperature rise across compute cold plates in °C (e.g. 10 to 15)'),
-    coolant_type: z.enum(['water', 'pg25', 'pg30', 'eg25']).optional().default('pg25').describe('Coolant fluid: water, pg25 (25% Propylene Glycol), pg30, eg25 (25% Ethylene Glycol)'),
-    measured_flow_lpm: z.number().optional().describe('Actual measured coolant flow rate in Liters/Minute (optional)'),
-    supply_temp_c: z.number().optional().describe('Supply coolant temperature in °C (optional)')
+    heat_load_kw: z
+      .number()
+      .describe('Total heat load to be rejected via liquid loop in kW (e.g. 132 for NVL72)'),
+    delta_t_c: z
+      .number()
+      .describe('Coolant temperature rise across compute cold plates in °C (e.g. 10 to 15)'),
+    coolant_type: z
+      .enum(['water', 'pg25', 'pg30', 'eg25'])
+      .optional()
+      .default('pg25')
+      .describe('Coolant fluid: water, pg25 (25% Propylene Glycol), pg30, eg25 (25% Ethylene Glycol)'),
+    measured_flow_lpm: z
+      .number()
+      .optional()
+      .describe('Actual measured coolant flow rate in Liters/Minute (optional)'),
+    supply_temp_c: z.number().optional().describe('Supply coolant temperature in °C (optional)'),
   },
   async ({ heat_load_kw, delta_t_c, coolant_type, measured_flow_lpm, supply_temp_c }) => {
-    const { output } = verifyHydraulicBoundary({ heat_load_kw, delta_t_c, coolant_type, measured_flow_lpm, supply_temp_c });
+    const { output } = verifyHydraulicBoundary({
+      heat_load_kw,
+      delta_t_c,
+      coolant_type,
+      measured_flow_lpm,
+      supply_temp_c,
+    });
     return {
-      content: [{ type: 'text', text: output }]
+      content: [{ type: 'text', text: output }],
     };
-  }
+  },
 );
 
 // TOOL 3: Darcy-Weisbach Pipe Hydraulics & Sizing
 server.tool(
   'calculate_pipe_friction_loss',
-  'Calculates Darcy-Weisbach pipe friction pressure drop, flow velocity, Reynolds number, and erosion thresholds for data center liquid cooling loops.',
+  'Calculates Darcy-Weisbach pipe friction pressure drop, flow velocity, Reynolds number, and friction factor for data center liquid cooling loops.',
   {
-    flow_lpm: z.number().describe('Volumetric flow rate in Liters/Minute (e.g. 162.5 LPM for NVL72 132kW)'),
-    pipe_dn: z.enum(['DN25', 'DN32', 'DN40', 'DN50', 'DN65', 'DN80', 'DN100']).describe('Standard pipe nominal diameter'),
+    flow_lpm: z
+      .number()
+      .describe('Volumetric flow rate in Liters/Minute (e.g. 162.5 LPM for NVL72 132kW)'),
+    pipe_dn: z
+      .enum(['DN25', 'DN32', 'DN40', 'DN50', 'DN65', 'DN80', 'DN100'])
+      .describe('Standard pipe nominal diameter'),
     pipe_length_m: z.number().describe('Total straight pipe length in meters'),
-    coolant_type: z.enum(['water', 'pg25', 'pg30', 'eg25']).optional().default('pg25').describe('Coolant fluid type')
+    coolant_type: z
+      .enum(['water', 'pg25', 'pg30', 'eg25'])
+      .optional()
+      .default('pg25')
+      .describe('Coolant fluid type'),
   },
   async ({ flow_lpm, pipe_dn, pipe_length_m, coolant_type }) => {
     const { report } = calculatePipeFrictionLoss({ flow_lpm, pipe_dn, pipe_length_m, coolant_type });
     return {
-      content: [{ type: 'text', text: report }]
+      content: [{ type: 'text', text: report }],
     };
-  }
+  },
 );
 
 // TOOL 4: Search Field Protocols
 server.tool(
   'search_field_protocols',
-  'Searches the Data Center Field Guides engineering protocol index for rules, fatal flaw criteria, and physical boundary equations.',
+  'Find public DCFG article titles and canonical links. Returns up to ten ranked references.',
   {
-    query: z.string().describe('Search terms or protocol topic (e.g. "NVL72", "corrosion", "MOP", "BMS", "hydrostatic")')
+    query: z
+      .string()
+      .trim()
+      .min(1)
+      .max(180)
+      .describe(
+        'Search terms or protocol topic (e.g. "NVL72", "corrosion", "MOP", "BMS", "hydrostatic")',
+      ),
   },
   async ({ query }) => {
     const { text } = searchFieldProtocols({ query });
     return {
-      content: [{ type: 'text', text }]
+      content: [{ type: 'text', text }],
     };
-  }
+  },
 );
 
 // TOOL 5: ANSI/ISA-71.04 Corrosion Reactivity Classifier
 server.tool(
   'classify_corrosion_severity',
-  'Classifies data center whitespace atmospheric corrosion severity according to ANSI/ISA-71.04-2013 for Copper and Silver reactivity.',
+  'Compare paired copper and silver reactivity rates to legacy screening bands. Verify the applicable project edition and exposure method. No compliance or warranty verdict.',
   {
-    copper_angstroms_30d: z.number().describe('Copper reactivity rate in Angstroms per 30 days (Å/30 days)'),
-    silver_angstroms_30d: z.number().describe('Silver reactivity rate in Angstroms per 30 days (Å/30 days)')
+    copper_angstroms_30d: z
+      .number()
+      .finite()
+      .nonnegative()
+      .describe('Copper reactivity rate in Angstroms per 30 days (Å/30 days)'),
+    silver_angstroms_30d: z
+      .number()
+      .finite()
+      .nonnegative()
+      .describe('Silver reactivity rate in Angstroms per 30 days (Å/30 days)'),
   },
   async ({ copper_angstroms_30d, silver_angstroms_30d }) => {
     const { output } = classifyCorrosionSeverity({ copper_angstroms_30d, silver_angstroms_30d });
     return {
-      content: [{ type: 'text', text: output }]
+      content: [{ type: 'text', text: output }],
     };
-  }
+  },
 );
 
 // TOOL 6: Defect Code Lookup
 server.tool(
   'lookup_defect_code',
-  'Looks up fatal commissioning flaws and defect codes (e.g. A-01, B-02, C-03) from the Data Center Field Guides audit standard.',
+  'Look up an illustrative public review code such as A-01, B-02 or C-05. Verify applicability with the project reviewer.',
   {
-    defect_code: z.string().describe('Defect code such as "A-01", "B-04", "CAT-A-01"')
+    defect_code: z
+      .string()
+      .trim()
+      .min(1)
+      .max(40)
+      .describe('Defect code such as "A-01", "B-04", "CAT-A-01"'),
   },
   async ({ defect_code }) => {
     const { text } = lookupDefectCode({ defect_code });
     return {
-      content: [{ type: 'text', text }]
+      content: [{ type: 'text', text }],
     };
-  }
+  },
 );
+
+registerReviews(server);
 
 // Start server on stdio if run directly from CLI
 async function main() {
@@ -586,7 +689,11 @@ async function main() {
   await server.connect(transport);
 }
 
-if (process.argv[1] && (process.argv[1] === fileURLToPath(import.meta.url) || process.argv[1].endsWith('index.js'))) {
+if (
+  process.argv[1] &&
+  fs.existsSync(process.argv[1]) &&
+  fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   main().catch((err) => {
     console.error('Fatal MCP Server error:', err);
     process.exit(1);

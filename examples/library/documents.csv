@@ -1,0 +1,3 @@
+﻿"id","area","type","title","revision","state","owner","receiver","reviewBy","trigger","evidence","limit","ack","links","ponr","backout","safeState"
+"R1","Bay 4","SOP","Coverage check","3","current","Shift lead","Planner","2027-04-30","Work request","Duty record A","Roster confirmed","Read back in log","R2@1","","",""
+"R2","Bay 4","MOP","Planned exercise","2","current","Planner","Shift lead","2026-12-09","Exercise begins","Signed exercise form","Window on booking","Return receipt","R9@3","See exercise card section 4","",""

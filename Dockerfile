@@ -1,10 +1,6 @@
-FROM node:20-slim
-
+FROM node:24-slim
 WORKDIR /app
-
-COPY package*.json ./
-RUN npm install --omit=dev
-
-COPY . .
-
-ENTRYPOINT ["node", "index.js"]
+COPY plugins/dcfg-field-tools/server/ ./server/
+COPY LICENSE ./LICENSE
+USER node
+ENTRYPOINT ["node", "server/index.mjs"]

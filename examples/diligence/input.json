@@ -1,0 +1,76 @@
+{
+  "campus": "Phase A",
+  "claim": 32,
+  "asOf": "2027-01-14",
+  "condition": "Example peak-day case A with one resource unavailable",
+  "limits": [
+    {
+      "domain": "Utility",
+      "amount": 50,
+      "netFactor": 0.8,
+      "other": 2,
+      "status": "tentative",
+      "basis": "Example conversion sheet",
+      "record": "Record 1",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "sameCase": "yes"
+    },
+    {
+      "domain": "Electrical",
+      "amount": 40,
+      "netFactor": 1,
+      "other": 2,
+      "status": "verified",
+      "basis": "Net IT from exercise",
+      "record": "Record 2",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "sameCase": "yes"
+    },
+    {
+      "domain": "Standby",
+      "amount": 36,
+      "netFactor": 1,
+      "other": 2,
+      "status": "verified",
+      "basis": "Net IT from exercise",
+      "record": "Record 3",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "sameCase": "yes"
+    },
+    {
+      "domain": "Cooling",
+      "amount": 31,
+      "netFactor": 1,
+      "other": 2,
+      "status": "verified",
+      "basis": "Net IT from exercise",
+      "record": "Record 4",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "sameCase": "yes"
+    },
+    {
+      "domain": "Space",
+      "amount": 37,
+      "netFactor": 1,
+      "other": 2,
+      "status": "verified",
+      "basis": "Net IT from exercise",
+      "record": "Record 5",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "sameCase": "yes"
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Diverse routes",
+      "state": "open",
+      "owner": "Site team",
+      "due": "2027-02-14"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "caseId": "Trial 4",
+  "limit": 2,
+  "meanLimit": 1.2,
+  "mesh": "Grid comparison 2",
+  "boundary": "Duty log A",
+  "heights": "low, mid, high"
+}

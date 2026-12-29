@@ -1,0 +1,37 @@
+{
+  "caseId": "Trial 4",
+  "limit": 2,
+  "meanLimit": 1.2,
+  "mesh": "Grid comparison 2",
+  "boundary": "Duty log A",
+  "heights": "low, mid, high",
+  "points": [
+    {
+      "rack": "A",
+      "height": "low",
+      "sensor": "S1",
+      "observed": 22,
+      "predicted": 22.5,
+      "uncertainty": 0.3,
+      "matched": "yes"
+    },
+    {
+      "rack": "A",
+      "height": "mid",
+      "sensor": "S2",
+      "observed": 24,
+      "predicted": 23.8,
+      "uncertainty": 0.3,
+      "matched": "yes"
+    },
+    {
+      "rack": "A",
+      "height": "high",
+      "sensor": "S3",
+      "observed": 29,
+      "predicted": 26,
+      "uncertainty": 0.4,
+      "matched": "yes"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG Procedure library"
+  short_description: "Review gaps across a procedure register"
+  default_prompt: "Use $dcfg-procedure-library. Find missing links and review dates in the example register."

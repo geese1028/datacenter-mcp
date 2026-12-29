@@ -1,0 +1,24 @@
+{
+  "jobs": [
+    {
+      "id": "Check A",
+      "resources": "Witness 1",
+      "ready": "2027-01-14T21:10Z",
+      "duration": 15,
+      "delay": 15,
+      "transfer": 0,
+      "accessEnd": "2027-01-14T22:00Z",
+      "availableUntil": "2027-01-14T21:45Z"
+    },
+    {
+      "id": "Check B",
+      "resources": "Witness 1",
+      "ready": "2027-01-14T21:30Z",
+      "duration": 15,
+      "delay": 0,
+      "transfer": 0,
+      "accessEnd": "2027-01-14T22:00Z",
+      "availableUntil": "2027-01-14T21:45Z"
+    }
+  ]
+}

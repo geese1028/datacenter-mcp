@@ -1,0 +1,4 @@
+﻿"id","ticker","date","kind","status","form","title","url","period","capex"
+"F1","EXM","2027-01-06","proposed","proposed","Form 144","Proposed transaction","https://example.org/notice","",""
+"F2","EXM","2027-01-12","insider","reported","Form 4","Ownership change","https://example.org/filing","",""
+"F3","EXM","2027-03-10","earnings","estimated","","Quarterly results expected","","",""

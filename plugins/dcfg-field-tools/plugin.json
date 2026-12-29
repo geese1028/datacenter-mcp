@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dcfg-field-tools",
+  "version": "2.0.0",
+  "description": "Local tools for reviewing data center operations, measurements and project evidence.",
+  "author": {"name":"Data Center Field Guides"},
+  "repository": "https://github.com/geese1028/datacenter-mcp",
+  "homepage": "https://datacenterfieldguides.com/ai-auditor",
+  "license": "MIT",
+  "keywords": ["data center", "commissioning", "liquid cooling", "SOP", "MOP", "telemetry", "IDC"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DCFG Field Tools",
+        "shortDescription": "Review data center evidence",
+        "longDescription": "Screen a maintenance plan for double bookings, compare inlet measurements with a model or find gaps in a telemetry export. Ten workflows include fictional examples. Local tools use Node.js. The optional public IDC lookup retrieves public DCFG data.",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "logo": "./assets/mark.svg",
+        "composerIcon": "./assets/mark.svg",
+        "brandColor": "#7FA9CF",
+        "defaultPrompt": [
+          "Run the maintenance window example. Show the limiting resource and the effect of a four-minute walk.",
+          "Inspect the redacted telemetry CSV for gaps and suspect repeats. Cite the original rows.",
+          "Run a fictional shift handover drill one question at a time."
+        ]
+      }
+    }
+  }
+}

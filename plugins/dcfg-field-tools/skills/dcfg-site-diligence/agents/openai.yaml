@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG Site due diligence"
+  short_description: "Trace evidence for a claimed IT load"
+  default_prompt: "Use $dcfg-site-diligence. Separate the lowest traced limit from missing dependencies."

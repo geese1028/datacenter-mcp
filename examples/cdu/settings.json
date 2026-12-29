@@ -1,0 +1,9 @@
+{
+  "density": 1000,
+  "cp": 4.18,
+  "maxError": 5,
+  "minDewMargin": 3,
+  "maxApproach": 6,
+  "basis": "Fluid record 1",
+  "meter": "Cal set A"
+}

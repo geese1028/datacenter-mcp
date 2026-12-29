@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG Telemetry integrity"
+  short_description: "Find gaps and stale sensor values"
+  default_prompt: "Use $dcfg-telemetry-integrity. Show suspect telemetry rows and explain the missing interval."

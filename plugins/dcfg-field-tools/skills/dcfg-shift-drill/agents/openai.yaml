@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG Shift exercise"
+  short_description: "Run a two-step handover exercise"
+  default_prompt: "Use $dcfg-shift-drill. Run the fictional freshness exercise and wait for each answer."

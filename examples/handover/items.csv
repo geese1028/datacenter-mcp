@@ -1,0 +1,3 @@
+﻿"id","scope","critical","expected","supplied","evidence","requiresTest","witness","result","decision","authorization","owner","due"
+"H1","Alarm history export","blocking","R4","R3","Receipt 7","yes","","unverified","accepted","Record 1","Controls lead","2027-01-10"
+"H2","Document index","routine","R2","R2","Register 9","no","","out of scope","accepted","Receipt 9","Custodian",""

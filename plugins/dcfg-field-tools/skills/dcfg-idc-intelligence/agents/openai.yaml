@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG IDC intelligence"
+  short_description: "Reconcile IDC filings and project claims"
+  default_prompt: "Use $dcfg-idc-intelligence. Compare proposed notices with reported ownership changes in the example."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG Maintenance window"
+  short_description: "Find resource conflicts between data center MOPs"
+  default_prompt: "Use $dcfg-maintenance-window. Recheck the fictional bookings after a four-minute transfer."

@@ -1,0 +1,134 @@
+{
+  "idc": {
+    "from": "2027-01-01",
+    "through": "2027-03-31",
+    "view": "all",
+    "snapshot": "Fictional exercise",
+    "records": [
+      {
+        "id": "F1",
+        "ticker": "EXM",
+        "date": "2027-01-06",
+        "kind": "proposed",
+        "status": "proposed",
+        "form": "Form 144",
+        "title": "Proposed transaction",
+        "url": "https://example.org/notice"
+      },
+      {
+        "id": "F2",
+        "ticker": "EXM",
+        "date": "2027-01-12",
+        "kind": "insider",
+        "status": "reported",
+        "form": "Form 4",
+        "title": "Ownership change",
+        "url": "https://example.org/filing"
+      },
+      {
+        "id": "F3",
+        "ticker": "EXM",
+        "date": "2027-03-10",
+        "kind": "earnings",
+        "status": "estimated",
+        "title": "Quarterly results expected"
+      }
+    ],
+    "projects": [
+      {
+        "ticker": "EXM",
+        "phase": "Site A-1",
+        "date": "2027-01-07",
+        "stage": "announced",
+        "mw": 24,
+        "evidence": "secondary",
+        "url": "https://example.org/story"
+      },
+      {
+        "ticker": "EXM",
+        "phase": "Site A-1",
+        "date": "2027-02-01",
+        "stage": "contracted",
+        "mw": 24,
+        "evidence": "primary",
+        "url": "https://example.org/contract"
+      }
+    ]
+  },
+  "diligence": {
+    "campus": "Phase A",
+    "claim": 32,
+    "asOf": "2027-01-14",
+    "condition": "Example peak-day case A with one resource unavailable",
+    "limits": [
+      {
+        "domain": "Utility",
+        "amount": 50,
+        "netFactor": 0.8,
+        "other": 2,
+        "status": "tentative",
+        "basis": "Example conversion sheet",
+        "record": "Record 1",
+        "validFrom": "2027-01-01",
+        "validTo": "2027-12-31",
+        "sameCase": "yes"
+      },
+      {
+        "domain": "Electrical",
+        "amount": 40,
+        "netFactor": 1,
+        "other": 2,
+        "status": "verified",
+        "basis": "Net IT from exercise",
+        "record": "Record 2",
+        "validFrom": "2027-01-01",
+        "validTo": "2027-12-31",
+        "sameCase": "yes"
+      },
+      {
+        "domain": "Standby",
+        "amount": 36,
+        "netFactor": 1,
+        "other": 2,
+        "status": "verified",
+        "basis": "Net IT from exercise",
+        "record": "Record 3",
+        "validFrom": "2027-01-01",
+        "validTo": "2027-12-31",
+        "sameCase": "yes"
+      },
+      {
+        "domain": "Cooling",
+        "amount": 31,
+        "netFactor": 1,
+        "other": 2,
+        "status": "verified",
+        "basis": "Net IT from exercise",
+        "record": "Record 4",
+        "validFrom": "2027-01-01",
+        "validTo": "2027-12-31",
+        "sameCase": "yes"
+      },
+      {
+        "domain": "Space",
+        "amount": 37,
+        "netFactor": 1,
+        "other": 2,
+        "status": "verified",
+        "basis": "Net IT from exercise",
+        "record": "Record 5",
+        "validFrom": "2027-01-01",
+        "validTo": "2027-12-31",
+        "sameCase": "yes"
+      }
+    ],
+    "dependencies": [
+      {
+        "item": "Diverse routes",
+        "state": "open",
+        "owner": "Site team",
+        "due": "2027-02-14"
+      }
+    ]
+  }
+}

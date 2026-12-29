@@ -1,117 +1,112 @@
-# Data Center Auditor MCP Server
+# DCFG Field Tools
 
-[![Website](https://img.shields.io/badge/Website-datacenterfieldguides.com-00d4ff.svg)](https://datacenterfieldguides.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-Protocol-orange.svg)](https://modelcontextprotocol.io)
-[![Standard: ASHRAE TC 9.9](https://img.shields.io/badge/ASHRAE-TC_9.9-blue)](https://www.ashrae.org)
-[![Standard: ANSI/ISA-71.04](https://img.shields.io/badge/ISA--71.04-2013-green)](https://www.isa.org)
+[Open all ten tools](https://dcfg-field-tools.geese1028.chatgpt.site/) · [Download a clean offline copy](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-field-tools.html) · [中文说明](README.zh-CN.md) · [Data Center Field Guides](https://datacenterfieldguides.com/)
 
-A deterministic Model Context Protocol (MCP) server for mission-critical AI data centers, high-density direct-to-chip liquid cooling (NVIDIA GB200 NVL72), and Level 1–5 commissioning TDD protocols.
+Two jobs share one witness. The first starts 15 minutes late. Can the second finish before the witness leaves?
 
-Powered by the first-principles engineering protocols from **[Data Center Field Guides](https://datacenterfieldguides.com/)** by **[Tristan Howard](https://datacenterfieldguides.com/about)**.
+[Open the maintenance example](https://dcfg-field-tools.geese1028.chatgpt.site/#window). The second job misses the booking by **10 minutes**. Change its transfer time to 4 minutes and run the review again. The shortfall increases to **14 minutes**. Export the schedule, exceptions and follow-up queue to Excel.
 
----
+The browser application is free and runs locally. No subscription, API key, account or AI model is required. Download the HTML file and open it in a current browser to work offline. The Node.js CLI, MCP server, agent workflows and skills are free as well.
 
-## ⚠️ Engineering Safety & Liability Disclaimer
+## Choose a task
 
-> **IMPORTANT**: The calculation formulas, defect code lookups, and commissioning audit tools provided in this server are for **first-principles theoretical modeling, educational reference, and design review assistance only**. 
-> 
-> Fluid hydraulic dynamics, electrical switching (NFPA 70E), and hydrostatic pressure envelopes (ASME B31.3) in mission-critical hyperscale facilities carry severe life-safety, arc-flash, and equipment-damage risks. Output from this tool **does not substitute for stamped submittals and peer-reviewed design calculations produced by a licensed Professional Engineer (PE)** or manufacturer-certified equipment specifications.
+| Open example | What the review produces | Local MCP tool |
+| --- | --- | --- |
+| [Maintenance window](https://dcfg-field-tools.geese1028.chatgpt.site/#window) | Resource waits, dependency dates, access deadlines and remaining margin | `audit_maintenance_window` |
+| [Procedure library](https://dcfg-field-tools.geese1028.chatgpt.site/#library) | SOP, MOP and EOP coverage, conflicting revisions, overdue reviews and transfers | `audit_procedure_library` |
+| [Handover evidence](https://dcfg-field-tools.geese1028.chatgpt.site/#handover) | Missing records, unresolved retests and acceptance contradictions | `audit_handover` |
+| [Shift exercise](https://dcfg-field-tools.geese1028.chatgpt.site/#drill) | Three fictional, two-stage exercises with a debrief | `run_shift_drill` |
+| [Telemetry integrity](https://dcfg-field-tools.geese1028.chatgpt.site/#telemetry) | Missing values, gaps, repeated measurements, clock evidence and original row numbers | `audit_telemetry` |
+| [CDU heat balance](https://dcfg-field-tools.geese1028.chatgpt.site/#cdu) | Thermal duty, signed error, dew margin and approach against supplied limits | `audit_cdu_commissioning` |
+| [Corrosion reports](https://dcfg-field-tools.geese1028.chatgpt.site/#corrosion) | Copper and silver pairing, units, blank records and comparable exposures | `review_corrosion_report` |
+| [CFD validation](https://dcfg-field-tools.geese1028.chatgpt.site/#cfd) | Matched inlet errors, bias, MAE, RMSE, uncertainty and missing heights | `review_cfd_validation` |
+| [Site due diligence](https://dcfg-field-tools.geese1028.chatgpt.site/#diligence) | Lowest traceable net IT limit, excluded evidence and unresolved dependencies | `review_site_capacity` |
+| [IDC intelligence](https://dcfg-field-tools.geese1028.chatgpt.site/#idc) | Issuer events, matched CapEx periods and project phase evidence | `review_idc_evidence` |
 
----
+## Bring your own data
 
-## 🛠 Features & Available Tools
+Use approved, redacted records. Each tool opens with a fictional example. Choose **Start blank** for a new review. Open a JSON input or download a header template for each table and import UTF-8 CSV. CSV imports replace the selected table. Loading CSV over an example or public snapshot clears those settings. Enter the required review parameters before running.
 
-This MCP server equips AI agents with 6 deterministic engineering calculation and validation tools:
+- The [example files](examples/) include complete JSON inputs, separate settings and the corresponding CSV tables. [Download all examples](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-examples.zip).
+- Dates are inclusive. Use ISO 8601 timestamps with `Z` or an explicit offset. Supply units as labeled. Keep missing CSV cells empty and omit absent optional fields in JSON.
+- **Save inputs** retains a local copy for subsequent work. Reloading the page discards unsaved inputs. Excel includes the review queue and evidence tables. Findings CSV contains only the flags. JSON contains the report. Use **Print / PDF** for a short briefing.
+- A report keeps up to 10,000 entries per list and reports totals for larger sets. Printing shows up to 250 entries per list. Narrow the input to inspect further evidence. The browser accepts files up to 32 MiB. Tool-specific row limits also apply.
+- The library accepts the [public procedure register](https://datacenterfieldguides.com/blog/data-center-procedure-register). Its imports start unverified. Supply controlled identifiers, review dates and transfer links before relying on the coverage matrix.
 
-| Tool | Category | Description | Governing Standard |
-| :--- | :--- | :--- | :--- |
-| `verify_hydraulic_boundary` | Thermal / Fluid | Calculates required liquid coolant flow rate ($L/min$, $GPM$), mass balance, heat removal capacity, and ASHRAE liquid cooling class ($W1$–$W4$) for 132 kW NVL72 racks. | ASHRAE TC 9.9 / NVIDIA GB200 NVL72 |
-| `calculate_pipe_friction_loss` | Fluid Hydraulics | Calculates Darcy-Weisbach pressure drop ($\Delta P$), pipe fluid velocity, Reynolds number ($Re$), and erosion risk thresholds ($<0.5\text{ m/s}$ settling, $>2.0\text{ m/s}$ erosion) across DN25–DN100 pipes. | Darcy-Weisbach / Swamee-Jain / ASME B31.3 |
-| `audit_commissioning_script` | TDD Commissioning | Audits MOP, SOP, EOP, and IST Level 1–5 commissioning scripts against physical boundaries, Point of No Return (PONR) rules, and safety gates. | ASHRAE Guideline 0 / NFPA 70E / Uptime |
-| `classify_corrosion_severity` | Environmental | Classifies whitespace atmospheric corrosion severity for Copper and Silver reactivity rates according to ANSI/ISA-71.04-2013 ($G1$, $G2$, $G3$, $GX$). | ANSI/ISA-71.04-2013 / RoHS |
-| `search_field_protocols` | Standard Index | Structured lookup for physical boundary formulas, fatal flaw criteria, and engineering thresholds across the 69 Data Center Field Guide protocols. | DCFG Field Handbook |
-| `lookup_defect_code` | Audit Codes | Fast lookup for fatal commissioning flaws and defect codes (e.g. `A-01`, `A-04`, `B-02`, `B-05`). | DCFG Defect Taxonomy |
+## Install the plugin and skills
 
----
+The [portable plugin](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-field-tools.zip) includes ten skills and a bundled local MCP server. Node.js 20 or newer is required for the server. The [skills-only archive](https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-skills.zip) contains the instructions and field references. For calculated results, connect the server or use the CLI.
 
-## 🚀 Quick Start & Installation
+For Codex clients with plugin marketplace support, use the repository as a marketplace.
 
-### Option 1: Manual Configuration for Claude Desktop
+```sh
+codex plugin marketplace add https://github.com/geese1028/datacenter-mcp.git
+codex plugin add dcfg-field-tools@dcfg-field
+```
 
-Add the following to your `claude_desktop_config.json` (on macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`):
+Try “Use $dcfg-maintenance-window on the fictional bookings. What changes with four minutes of travel?” The [skill folders](plugins/dcfg-field-tools/skills/) contain the full input formats. Third-party AI services may have their own charges and data policies.
+
+### Use another MCP client
+
+Download and extract the plugin. Replace the example path with the absolute path to the extracted `server/index.mjs`. This server runs over stdio. There is no remote MCP service to sign in to.
 
 ```json
 {
   "mcpServers": {
-    "datacenter-auditor": {
+    "dcfg-field": {
       "command": "node",
-      "args": ["/PATH/TO/datacenter-mcp/index.js"]
+      "args": ["/absolute/path/to/server/index.mjs"]
     }
   }
 }
 ```
 
----
+There are 17 MCP tools. In addition to the ten reviews, `query_public_idc` fetches the public data on request. The six original tools remain available for script screening, coolant flow, straight-pipe friction, paired corrosion bands, sample defect codes and title search. Equipment class stays undetermined for a temperature-only input. The warranty field is null. Keyword checks cannot approve work. The title index contains only links and public titles.
 
-### Option 2: Manual Configuration for Cursor
+Clients that expose prompts can run `review_maintenance`, `review_commissioning` and `review_capacity`. The ten `dcfg://examples/<tool>` resources supply fictional JSON. Review results page findings and tables in groups of 25. Request `page` starting with 1 and follow `pages`. Use the offline interface for large data sets.
 
-Create or edit `.cursor/mcp.json` in your project root:
+## Local CLI
 
-```json
-{
-  "mcpServers": {
-    "datacenter-auditor": {
-      "command": "node",
-      "args": ["/PATH/TO/datacenter-mcp/index.js"]
-    }
-  }
-}
+```sh
+git clone https://github.com/geese1028/datacenter-mcp.git
+cd datacenter-mcp
+npm ci --omit=dev --ignore-scripts
+node bin/field.js list
+node bin/field.js run window --demo --format text
+node bin/field.js run telemetry examples/telemetry/settings.json --csv samples=examples/telemetry/samples.csv --out gaps.xlsx
+node bin/field.js run cdu examples/cdu/input.json --format json
+node bin/field.js template cfd points --out points.csv
+node bin/field.js pack maintenance --demo
 ```
 
----
+Use `-` for JSON on stdin. Output files must have a new name. To compare two local input snapshots, run `node bin/field.js compare window before.json after.json`. This compares flag codes, original row references and finding text. A changed row or removed finding still requires review.
 
-## 📐 Governing Physics & Mathematical Formulations
+### Multi-tool reviews
 
-### 1. Thermal Heat Balance
-$$\dot{Q} = \dot{m} \cdot c_p \cdot \Delta T$$
-Where $\dot{Q}$ is rack heat dissipation ($132\text{ kW}$ for NVL72), $\dot{m}$ is coolant mass flow, $c_p$ is fluid specific heat ($3.96\text{ kJ/kg}\cdot\text{K}$ for PG25), and $\Delta T$ is cold plate temperature delta ($10\text{ K}$–$15\text{ K}$).
+| CLI pack | Inputs | Question |
+| --- | --- | --- |
+| `maintenance` | Library, bookings, handover | Which conflicts belong on the review agenda? |
+| `commissioning` | Telemetry, CDU, CFD, corrosion | Which measurements have an adequate basis? |
+| `capacity` | IDC evidence, site limits | Do the phase, basis and evidence date match? |
 
-### 2. Darcy-Weisbach Pressure Drop
-$$\Delta P = f \cdot \frac{L}{D} \cdot \frac{\rho v^2}{2}$$
-Friction factor $f$ calculated via the Swamee-Jain explicit approximation of the Colebrook-White equation for turbulent pipe flow ($Re \ge 2,300$):
-$$f = \frac{0.25}{\left[\log_{10}\left(\frac{\varepsilon}{3.7D} + \frac{5.74}{Re^{0.9}}\right)\right]^2}$$
+Run `node bin/field.js pack commissioning examples/packs/commissioning.json` for a consolidated queue with the full component reports. The example cases are independent. Verify a crosswalk before linking them. These packs stay offline.
 
-### 3. Atmospheric Reactivity Monitoring
-Evaluation according to ANSI/ISA-71.04-2013 Table 1 for 30-day passive coupon exposure:
-* **Level G1 (Mild)**: $\text{Cu} < 300\text{ \AA/30d}$, $\text{Ag} < 200\text{ \AA/30d}$ (Mandatory for RoHS compliance).
-* **Level G2 (Moderate)**: $\text{Cu} < 1000\text{ \AA/30d}$, $\text{Ag} < 1000\text{ \AA/30d}$.
-* **Level G3 (Harsh)**: $\text{Cu} < 2000\text{ \AA/30d}$, $\text{Ag} < 2000\text{ \AA/30d}$.
-* **Level GX (Severe)**: $\text{Cu} \ge 2000\text{ \AA/30d}$, $\text{Ag} \ge 2000\text{ \AA/30d}$.
+### Optional public research
 
----
+```sh
+node bin/field.js run idc --public --from 2026-01-01 --through 2026-12-31 --view all --ticker GDS
+```
 
-## 📚 References & Comprehensive Specifications
+**Load public data**, `--public` and `query_public_idc` read the [DCFG calendar](https://datacenterfieldguides.com/calendar/) and [public feed](https://datacenterfieldguides.com/feed.json) from two fixed URLs. Filtering happens locally. No filter terms, local records or uploaded files are transmitted by this feature. Use `--calendar calendar_data.js` with a downloaded snapshot for an offline calendar query.
 
-The complete 74-protocol engineering library, case studies, and 9-Volume field guide series are available at:
-* **Official Website**: [https://datacenterfieldguides.com/](https://datacenterfieldguides.com/)
-* **9-Volume Book Series**: [https://datacenterfieldguides.com/buy](https://datacenterfieldguides.com/buy) · [Amazon Author Central](https://www.amazon.com/author/tristanhoward)
-* **Author Profile**: [Tristan Howard — Principal Data Center Systems Engineer & CxA](https://datacenterfieldguides.com/about)
-* **AI Specification & LLM Grounding**: [`SKILL.md`](https://datacenterfieldguides.com/SKILL.md) · [`llms.txt`](https://datacenterfieldguides.com/llms.txt) · [`llms-full.txt`](https://datacenterfieldguides.com/llms-full.txt)
-* **Core Governing Field Protocols**:
-  * [SOP vs. MOP vs. EOP Meaning & Full Form: Data Center RACI Matrix and Field Authorization](https://datacenterfieldguides.com/blog/sop-mop-eop-matrix)
-  * [SOP, MOP, and EOP Are Three Papers: Data Center Switching & Emergency Governance](https://datacenterfieldguides.com/blog/sop-mop-eop)
-  * [MOP Point of No Return (PONR): LOTO Isolation, Switching Scripts & Rollback Timing](https://datacenterfieldguides.com/blog/mop-point-of-no-return)
-  * [An EOP Stops at the First Safe State: Emergency Operating Procedure Boundaries](https://datacenterfieldguides.com/blog/eop-stops)
-  * [NVIDIA GB200 NVL72 Liquid Cooling EOP: 5-Second Loss-of-Flow Ride-Through](https://datacenterfieldguides.com/blog/liquid-cooling-eop-nvl72)
-  * [NVL72 Liquid Load Bank Testing: P&ID Hydraulics, Quick Disconnects & Boundary Acceptance](https://datacenterfieldguides.com/blog/nvl72-liquid-load-bank-testing-guide)
-  * [Data Center Commissioning Levels 1 to 5 (L0–L6): 5 Levels of Commissioning, L2 Testing & IST](https://datacenterfieldguides.com/blog/commissioning-levels-0-to-6)
-  * [Data Center CFD Verification Guide: Airflow Modeling vs. Physical Whitespace Measurements](https://datacenterfieldguides.com/blog/data-center-cfd-verification-guide)
-  * [Carbon Media & Corrosion Coupon Analysis: ANSI/ISA-71.04-2013 Severity Rates & RoHS G1 Protection](https://datacenterfieldguides.com/blog/data-center-corrosion-coupon-isa-71-04-guide)
-  * [Facility Location Due Diligence Checklist: Data Center Site Selection & Property Audit](https://datacenterfieldguides.com/blog/data-center-facility-location-due-diligence)
-  * [Data Center Technical Due Diligence Checklist: Infrastructure Asset & Engineering Audit](https://datacenterfieldguides.com/blog/data-center-technical-due-diligence-checklist)
-  * [A Handover Signature Is a Sentence: Commissioning L4/L5 Custody Transfer Refusal Gates](https://datacenterfieldguides.com/blog/a-signature-is-a-sentence)
-  * [Witnessed Is Not the Same as Accepted a Document: Field Commissioning Verification](https://datacenterfieldguides.com/blog/witnessed-or-a-document)
+The snapshot changes over time. It cannot establish what was known at a historical date. A [Form 144](https://www.sec.gov/files/form144.pdf) describes a proposed transaction. Form 144/A amends a proposal. Review the transaction code in [Form 4](https://www.sec.gov/files/forms-3-4-5.pdf) separately. Use `all` to include amendments grouped under ownership. The `capex` view compares adjacent available USD periods of the same length without overlap. Include the earlier filing date in the filter and verify the accounting concept and rounding. The `projects` view requires local phase records.
 
-## 📄 License
-MIT © Tristan Howard ([Data Center Field Guides](https://datacenterfieldguides.com/))
+## Interpretation and licensing
+
+`INSUFFICIENT_EVIDENCE` means one or more checks lack a basis. `REVIEW_REQUIRED` calls for a reviewer. `NO_FLAGS_IN_SCOPE` means this screen found no flags in the supplied records. `IN_PROGRESS` is an unfinished exercise. None of these results grants operating permission, acceptance, qualification, a warranty or investment advice. Use your authorized procedure, project criteria and qualified reviewers.
+
+The app has no application analytics or database. Its host can receive ordinary page requests. Public loads and external links require a network connection. Review exported files before sharing. AI clients may send their inputs and results to their providers.
+
+To rebuild from source with development dependencies, run `npm ci` and `npm run release`. The release checks validate the file list, examples, public index, HTML script digest and test suite. [Download checksums](https://dcfg-field-tools.geese1028.chatgpt.site/SHA256SUMS.txt). Container users may build the included Dockerfile and run it with `docker run -i --rm <image>`.
+
+The code, public skill instructions and fictional examples are [MIT licensed](LICENSE). Third-party notices are included with the server and offline application. Commercial [Data Center Field Guides books](https://datacenterfieldguides.com/buy), illustrations and manuscripts remain copyright © 2026 Tristan Howard. All rights reserved. The tools distribute no book chapters, ebook files or commercial diagrams.

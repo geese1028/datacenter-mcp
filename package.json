@@ -1,36 +1,50 @@
 {
   "name": "datacenter-mcp",
-  "version": "1.0.0",
-  "description": "Deterministic physical boundary auditor, NVL72 liquid cooling hydraulics, and commissioning TDD protocol MCP server for mission-critical AI data centers.",
+  "version": "2.0.0",
+  "description": "Ten free data center review tools for maintenance planning, telemetry, commissioning and due diligence. Offline HTML, CLI and local MCP.",
   "type": "module",
   "main": "index.js",
   "bin": {
-    "datacenter-mcp": "./index.js"
+    "datacenter-mcp": "./index.js",
+    "dcfg-field": "./bin/field.js"
   },
   "files": [
     "index.js",
+    "bin/field.js",
+    "lib/",
     "README.md",
     "LICENSE",
     "smithery.yaml",
-    "data/"
+    "data/protocols.json",
+    "examples/",
+    "index.html",
+    "plugins/dcfg-field-tools/",
+    ".agents/plugins/marketplace.json",
+    "README.zh-CN.md"
   ],
   "scripts": {
     "start": "node index.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.js && node scripts/plugin.js && node scripts/skills.js",
+    "check": "node scripts/check.js",
+    "release": "npm run build && npm run check && npm test && node scripts/release.js"
   },
   "keywords": [
     "mcp",
     "model-context-protocol",
-    "claude",
+    "data-center",
     "datacenter",
-    "cooling",
-    "liquid-cooling",
-    "nvl72",
-    "gb200",
+    "agent-skills",
     "commissioning",
-    "ashrae"
+    "liquid-cooling",
+    "telemetry",
+    "sop",
+    "mop",
+    "eop",
+    "cfd",
+    "due-diligence"
   ],
-  "author": "Tristan Howard (https://datacenterfieldguides.com)",
+  "author": "Tristan Wang (Data Center Field Guides)",
   "homepage": "https://datacenterfieldguides.com",
   "repository": {
     "type": "git",
@@ -38,7 +52,15 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.6.1",
-    "zod": "^3.24.2"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "fflate": "0.8.4",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.8.1"
   }
 }

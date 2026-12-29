@@ -1,0 +1,47 @@
+{
+  "interval": 1,
+  "tolerance": 0.25,
+  "repeats": 3,
+  "samples": [
+    {
+      "point": "T1",
+      "time": "2027-01-14T21:00:00Z",
+      "value": 23.1,
+      "quality": "GOOD",
+      "received": "2027-01-14T21:00:00.100Z"
+    },
+    {
+      "point": "T1",
+      "time": "2027-01-14T21:00:01Z",
+      "value": 23.1,
+      "quality": "GOOD"
+    },
+    {
+      "point": "T1",
+      "time": "2027-01-14T21:00:02Z",
+      "value": 23.1,
+      "quality": "GOOD",
+      "event": "E1"
+    },
+    {
+      "point": "T1",
+      "time": "2027-01-14T21:00:05Z",
+      "value": 23.4,
+      "quality": "BAD",
+      "received": "2027-01-14T21:00:06Z"
+    },
+    {
+      "point": "T2",
+      "time": "2027-01-14T21:00:03Z",
+      "value": 23.8,
+      "quality": "GOOD",
+      "event": "E1"
+    },
+    {
+      "point": "T2",
+      "time": "2027-01-14T21:00:04Z",
+      "value": 23.9,
+      "quality": "GOOD"
+    }
+  ]
+}

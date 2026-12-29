@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG Handover evidence"
+  short_description: "Trace unresolved handover records"
+  default_prompt: "Use $dcfg-handover-evidence. Trace a reported repair to its retest and receiving role."

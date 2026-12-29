@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG Corrosion reports"
+  short_description: "Check paired copper and silver reports"
+  default_prompt: "Use $dcfg-corrosion-report. Check whether the two example laboratory pairs are comparable."

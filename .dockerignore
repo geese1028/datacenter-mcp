@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!LICENSE
+!plugins/
+!plugins/dcfg-field-tools/
+!plugins/dcfg-field-tools/server/
+!plugins/dcfg-field-tools/server/**

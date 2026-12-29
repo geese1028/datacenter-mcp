@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG CFD validation"
+  short_description: "Compare modeled and measured inlet data"
+  default_prompt: "Use $dcfg-cfd-validation. Identify the worst matched point in the CFD example."

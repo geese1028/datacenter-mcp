@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ten free data center tools for maintenance windows, procedure libraries, telemetry, liquid cooling and due diligence. Try the examples or review redacted data locally.">
+<meta property="og:title" content="DCFG Field Tools">
+<meta property="og:description" content="Ten free browser tools for data center operations, commissioning and due diligence. Run fictional examples, import your own redacted CSV and export Excel review logs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111316">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'unsafe-inline'; img-src data:; connect-src https://datacenterfieldguides.com/calendar/calendar_data.js https://datacenterfieldguides.com/feed.json; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111316'/%3E%3Cpath d='M5 4H23V28H5ZM9 10H19M9 16H19M9 22H15M27 4V28' fill='none' stroke='%237fa9cf' stroke-width='2'/%3E%3C/svg%3E">
+<title>DCFG Field Tools · Data Center Field Guides</title>
+<style>__CSS__</style>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to the review</a>
+<header class="top">
+  <div class="topinside">
+    <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3H24V29H3Z M7 8H20M7 13H20M7 18H20M7 23H14M28 3V29"/></svg>DCFG <span>Field Tools</span></div>
+    <nav aria-label="Resources">
+      <a href="https://datacenterfieldguides.com/" target="_blank" rel="noopener">Field guides</a>
+      <a href="https://github.com/geese1028/datacenter-mcp#readme" target="_blank" rel="noopener">Code &amp; skills</a>
+      <a id="offline" href="./dcfg-field-tools.html" download="dcfg-field-tools.html" title="Download a clean copy of all ten tools">Save offline</a>
+      <button id="privacy" class="subtle" type="button">Data use</button>
+    </nav>
+  </div>
+</header>
+<div class="frame">
+<aside>
+  <nav id="tools" aria-label="Review tools"></nav>
+  <p class="railnote">Free to use<br>Runs in this browser<br><span id="version"></span></p>
+</aside>
+<main id="workspace" tabindex="-1">
+  <noscript>Enable JavaScript for these local calculations.</noscript>
+  <div class="switcher"><label for="toolpick">Tool</label><select id="toolpick"></select></div>
+  <div class="breadcrumb"><span id="category"></span><a id="source" target="_blank" rel="noopener">Read the field note</a></div>
+  <div class="heading"><div><h1 id="title"></h1><p id="intro"></p></div></div>
+  <div id="stage" aria-live="polite"></div>
+  <div class="work">
+    <section id="setup" aria-labelledby="setup-title">
+      <div class="sectionline"><h2 id="setup-title">Inputs</h2>
+        <div class="actions"><button id="example" type="button">Load example</button><button id="blank" type="button">Start blank</button></div>
+      </div>
+      <div class="sourcebar"><span id="datalabel"></span><span class="spacer"></span><button id="import" type="button">Open JSON</button><button id="save" type="button">Save inputs</button></div>
+      <p id="scope"></p>
+      <form id="editor" novalidate>
+        <div id="fields"></div>
+        <div id="validation" role="alert" hidden></div>
+        <div class="submitline"><button type="submit" class="primary" id="run">Run review</button><span id="freshness"></span></div>
+      </form>
+    </section>
+    <section id="review" aria-labelledby="review-title">
+      <div class="sectionline"><h2 id="review-title">Review log</h2><span id="count"></span></div>
+      <div id="findings"></div>
+      <div id="export" hidden>
+        <h3>Export report</h3>
+        <div class="actions"><button id="excel">Excel</button><button id="json">JSON</button><button id="print">Print / PDF</button><button id="issues">Findings CSV</button></div>
+      </div>
+    </section>
+  </div>
+  <div id="tables"></div>
+  <div id="notes"></div>
+  <footer><p id="notice">For review only. Decisions remain with the responsible person.</p><a href="https://datacenterfieldguides.com/buy" target="_blank" rel="noopener">Explore the books</a></footer>
+</main>
+</div>
+<dialog id="info" aria-labelledby="privacy-heading"><form method="dialog">
+  <h2 id="privacy-heading">Where your data goes</h2>
+  <p>The tools process inputs in browser memory. The application stores no records on a server and adds no analytics or tracking cookies. Hosting providers may keep access logs. Use redacted copies. Reloading clears all unsaved inputs across tools.</p>
+  <p>Only “Load public data” retrieves the public DCFG calendar and research feed. Your filters stay here. Outside links open other websites. Downloads and printouts may contain your data.</p>
+  <p>AI clients have their own policies. Check those before supplying material to an agent. No cloud model is required to run this page.</p>
+  <p>“Save offline” downloads a clean copy of all ten tools. To keep your own data, choose “Save inputs” separately. CSV import clears the example and its settings before loading your table.</p>
+  <h3>Free downloads</h3>
+  <p><a href="https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-field-tools.zip" download>Plugin with local MCP</a> · <a href="https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-skills.zip" download>Skills</a> · <a href="https://dcfg-field-tools.geese1028.chatgpt.site/dcfg-examples.zip" download>Examples</a></p>
+  <p><a href="https://github.com/geese1028/datacenter-mcp#readme" target="_blank" rel="noopener noreferrer">Installation and source code</a> · <a href="https://dcfg-field-tools.geese1028.chatgpt.site/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Checksums</a></p>
+  <p>The tools are free. Commercial guides and illustrations remain © 2026 Tristan Howard. All rights reserved.</p>
+  <button>Close</button>
+</form></dialog>
+<div id="notify" role="status"></div>
+<script>__SCRIPT__</script>
+</body>
+</html>

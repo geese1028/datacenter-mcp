@@ -1,0 +1,154 @@
+{
+  "telemetry": {
+    "interval": 1,
+    "tolerance": 0.25,
+    "repeats": 3,
+    "samples": [
+      {
+        "point": "T1",
+        "time": "2027-01-14T21:00:00Z",
+        "value": 23.1,
+        "quality": "GOOD",
+        "received": "2027-01-14T21:00:00.100Z"
+      },
+      {
+        "point": "T1",
+        "time": "2027-01-14T21:00:01Z",
+        "value": 23.1,
+        "quality": "GOOD"
+      },
+      {
+        "point": "T1",
+        "time": "2027-01-14T21:00:02Z",
+        "value": 23.1,
+        "quality": "GOOD",
+        "event": "E1"
+      },
+      {
+        "point": "T1",
+        "time": "2027-01-14T21:00:05Z",
+        "value": 23.4,
+        "quality": "BAD",
+        "received": "2027-01-14T21:00:06Z"
+      },
+      {
+        "point": "T2",
+        "time": "2027-01-14T21:00:03Z",
+        "value": 23.8,
+        "quality": "GOOD",
+        "event": "E1"
+      },
+      {
+        "point": "T2",
+        "time": "2027-01-14T21:00:04Z",
+        "value": 23.9,
+        "quality": "GOOD"
+      }
+    ]
+  },
+  "cdu": {
+    "density": 1000,
+    "cp": 4.18,
+    "maxError": 5,
+    "minDewMargin": 3,
+    "maxApproach": 6,
+    "basis": "Fluid record 1",
+    "meter": "Cal set A",
+    "readings": [
+      {
+        "time": "2027-01-14T20:50:00Z",
+        "flow": 120,
+        "supply": 25,
+        "returnTemp": 35,
+        "power": 84,
+        "facilitySupply": 20,
+        "dewPoint": 17,
+        "steady": "yes"
+      },
+      {
+        "time": "2027-01-14T21:10:00Z",
+        "flow": 102,
+        "supply": 25,
+        "returnTemp": 34,
+        "power": 92,
+        "facilitySupply": 18,
+        "dewPoint": 23,
+        "steady": "yes"
+      }
+    ]
+  },
+  "cfd": {
+    "caseId": "Trial 4",
+    "limit": 2,
+    "meanLimit": 1.2,
+    "mesh": "Grid comparison 2",
+    "boundary": "Duty log A",
+    "heights": "low, mid, high",
+    "points": [
+      {
+        "rack": "A",
+        "height": "low",
+        "sensor": "S1",
+        "observed": 22,
+        "predicted": 22.5,
+        "uncertainty": 0.3,
+        "matched": "yes"
+      },
+      {
+        "rack": "A",
+        "height": "mid",
+        "sensor": "S2",
+        "observed": 24,
+        "predicted": 23.8,
+        "uncertainty": 0.3,
+        "matched": "yes"
+      },
+      {
+        "rack": "A",
+        "height": "high",
+        "sensor": "S3",
+        "observed": 29,
+        "predicted": 26,
+        "uncertainty": 0.4,
+        "matched": "yes"
+      }
+    ]
+  },
+  "corrosion": {
+    "cuLimit": 300,
+    "agLimit": 200,
+    "basis": "Example project brief R3",
+    "pairs": [
+      {
+        "batch": "A1",
+        "location": "Inlet A",
+        "start": "2027-01-01",
+        "end": "2027-01-31",
+        "unit": "Å/30d",
+        "cu": 205,
+        "ag": 125,
+        "lot": "Set 1",
+        "blankLot": "Set 1",
+        "cuBlank": 3,
+        "agBlank": 1,
+        "method": "Lab method A",
+        "treatment": "reported separately"
+      },
+      {
+        "batch": "A2",
+        "location": "Inlet A",
+        "start": "2027-02-01",
+        "end": "2027-03-03",
+        "unit": "nm/30d",
+        "cu": 24,
+        "ag": 21.6,
+        "lot": "Set 2",
+        "blankLot": "Set 2",
+        "cuBlank": 2,
+        "agBlank": 1,
+        "method": "Lab method A",
+        "treatment": "reported separately"
+      }
+    ]
+  }
+}

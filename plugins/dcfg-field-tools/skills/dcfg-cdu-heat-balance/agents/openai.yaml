@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCFG CDU heat balance"
+  short_description: "Check measured liquid cooling duty"
+  default_prompt: "Use $dcfg-cdu-heat-balance. Recalculate the heat pickup and inspect the highest residual."

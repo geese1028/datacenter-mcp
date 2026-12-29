@@ -1,0 +1,4 @@
+﻿"rack","height","sensor","observed","predicted","uncertainty","matched"
+"A","low","S1","22","22.5","0.3","yes"
+"A","mid","S2","24","23.8","0.3","yes"
+"A","high","S3","29","26","0.4","yes"

@@ -1,0 +1,39 @@
+{
+  "asOf": "2027-01-14",
+  "required": "SOP|MOP|EOP",
+  "documents": [
+    {
+      "id": "R1",
+      "area": "Bay 4",
+      "type": "SOP",
+      "title": "Coverage check",
+      "revision": "3",
+      "state": "current",
+      "owner": "Shift lead",
+      "receiver": "Planner",
+      "reviewBy": "2027-04-30",
+      "trigger": "Work request",
+      "evidence": "Duty record A",
+      "limit": "Roster confirmed",
+      "ack": "Read back in log",
+      "links": "R2@1"
+    },
+    {
+      "id": "R2",
+      "area": "Bay 4",
+      "type": "MOP",
+      "title": "Planned exercise",
+      "revision": "2",
+      "state": "current",
+      "owner": "Planner",
+      "receiver": "Shift lead",
+      "reviewBy": "2026-12-09",
+      "trigger": "Exercise begins",
+      "evidence": "Signed exercise form",
+      "limit": "Window on booking",
+      "ack": "Return receipt",
+      "ponr": "See exercise card section 4",
+      "links": "R9@3"
+    }
+  ]
+}
