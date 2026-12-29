@@ -40,7 +40,14 @@ codex plugin marketplace add https://github.com/geese1028/datacenter-mcp.git
 codex plugin add dcfg-field-tools@dcfg-field
 ```
 
-需要单独挑选技能时，可先执行 `npx skills add geese1028/datacenter-mcp --list` 查看全部 10 个技能。将 `--list` 改为 `--skill dcfg-maintenance-window` 可单独安装维护窗口技能。GitHub 主分支中的每个技能文件都包含虚构输入和对应的网页工具链接。
+如果只需要某个技能，可用 [skills 安装器](https://github.com/vercel-labs/skills)。安装器 v1.12.2 需要 Node.js 22.20 或更新版本。第一条命令列出全部 10 个技能，第二条命令在当前项目中为 Codex 安装维护窗口技能。
+
+```sh
+npx skills@1.12.2 add https://dcfg-field-tools.geese1028.chatgpt.site --list
+npx skills@1.12.2 add https://dcfg-field-tools.geese1028.chatgpt.site --skill dcfg-maintenance-window -a codex
+```
+
+也可以把网址换成 `geese1028/datacenter-mcp`。[技能索引](https://dcfg-field-tools.geese1028.chatgpt.site/.well-known/agent-skills/index.json) 给出了每个 ZIP 的下载地址和 SHA-256 校验值。每个技能包含使用说明、虚构输入和网页工具链接。需要计算时，可以直接用免费网页，也可以连接本地 MCP 或命令行工具。
 
 如果桌面客户端支持 MCPB，可直接下载 [MCPB 本地扩展](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/dcfg-field-tools.mcpb)，通过客户端的本地扩展安装功能打开。扩展未签名，请核对[文件校验值](https://github.com/geese1028/datacenter-mcp/releases/download/v2.0.0/dcfg-field-tools.mcpb.sha256)和权限。它与完整插件内置同一个 MCP 服务，每个客户端选一种方式即可。独立技能包可按需下载。
 

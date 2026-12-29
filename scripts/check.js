@@ -61,7 +61,9 @@ const files = new Set([
   ...['calendar', 'catalog', 'core', 'io', 'server', 'workbook', 'workflows'].map(
     (x) => 'lib/' + x + '.js',
   ),
-  ...['build', 'check', 'plugin', 'skills', 'release', 'desktop'].map((x) => 'scripts/' + x + '.js'),
+  ...['build', 'check', 'plugin', 'skills', 'release', 'desktop', 'discovery'].map(
+    (x) => 'scripts/' + x + '.js',
+  ),
   ...['mcp', 'interfaces', 'intelligence', 'measurements', 'operations', 'transport'].map(
     (x) => 'test/' + x + '.test.js',
   ),
@@ -99,7 +101,9 @@ for (const t of tools) {
     }
     assert.deepEqual(input, t.example);
   }
-  const matches = skills.filter((k) => read(folder + '/skills/' + k + '/SKILL.md').includes(t.name));
+  const matches = skills.filter((k) =>
+    read(folder + '/skills/' + k + '/SKILL.md').includes(t.name),
+  );
   assert.equal(matches.length, 1, t.name);
   const dirSkill = folder + '/skills/' + matches[0];
   const body = read(dirSkill + '/SKILL.md');

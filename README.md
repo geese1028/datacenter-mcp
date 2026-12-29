@@ -46,7 +46,18 @@ codex plugin add dcfg-field-tools@dcfg-field
 
 Try “Use $dcfg-maintenance-window on the fictional bookings. What changes with four minutes of travel?” The [skill folders](plugins/dcfg-field-tools/skills/) contain the full input formats. Third-party AI services may have their own charges and data policies.
 
-To inspect the individual skills without installing the plugin, run `npx skills add geese1028/datacenter-mcp --list`. For example, add `--skill dcfg-maintenance-window` instead of `--list` to install that one skill. Each source skill includes a fictional JSON example and a link to its browser tool for clients that import only one file.
+### Install a single skill
+
+The optional [skills CLI](https://github.com/vercel-labs/skills) v1.12.2 needs Node.js 22.20 or newer. Run the first command to list all ten skills. Use the second in the intended project directory to install just the maintenance check for Codex.
+
+```sh
+npx skills@1.12.2 add https://dcfg-field-tools.geese1028.chatgpt.site --list
+npx skills@1.12.2 add https://dcfg-field-tools.geese1028.chatgpt.site --skill dcfg-maintenance-window -a codex
+```
+
+You can also use `geese1028/datacenter-mcp` as the source. Each skill includes a fictional JSON input and a link to its browser tool. A skill alone provides instructions. Calculations use the free web app, CLI or local MCP server.
+
+The static [skill index](https://dcfg-field-tools.geese1028.chatgpt.site/.well-known/agent-skills/index.json) links to ten individual ZIP files with SHA-256 digests. [AI catalog](https://dcfg-field-tools.geese1028.chatgpt.site/.well-known/ai-catalog.json) and [llms.txt](https://dcfg-field-tools.geese1028.chatgpt.site/llms.txt) list the available reviews and installation options. To rebuild these files from a source checkout, run `npm run desktop` then `npm run discovery`. Only the local package runs an MCP server.
 
 ### Desktop bundle
 

@@ -28,7 +28,8 @@
     "build": "node scripts/build.js && node scripts/plugin.js && node scripts/skills.js",
     "check": "node scripts/check.js",
     "desktop": "node scripts/desktop.js",
-    "release": "npm run build && npm run check && npm test && node scripts/release.js && npm run desktop"
+    "discovery": "node scripts/discovery.js",
+    "release": "npm run build && npm run check && npm test && node scripts/release.js && npm run desktop && npm run discovery"
   },
   "keywords": [
     "mcp",
