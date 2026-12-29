@@ -52,6 +52,7 @@ const files = new Set([
   'bin/field.js',
   'data/corpus.txt',
   'data/protocols.json',
+  'examples/README.md',
   'glama.json',
   'index.html',
   'index.js',

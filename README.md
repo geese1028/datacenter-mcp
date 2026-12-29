@@ -8,6 +8,10 @@ Two jobs share one witness. The first starts 15 minutes late. Can the second fin
 
 The browser application is free and runs locally. No subscription, API key, account or AI model is required. Extract the offline ZIP and open the single HTML file in a current browser. The Node.js CLI, MCP server, agent workflows and skills are free as well.
 
+[![The fictional maintenance schedule shows Check B finishing ten minutes past the witness booking.](https://dcfg-field-tools.geese1028.chatgpt.site/samples/maintenance-window.png)](https://dcfg-field-tools.geese1028.chatgpt.site/#window)
+
+[See what each example finds](examples/README.md) · [Download the ten Excel reports](https://dcfg-field-tools.geese1028.chatgpt.site/samples/dcfg-sample-reports.zip) · [Inspect the maintenance report](https://dcfg-field-tools.geese1028.chatgpt.site/samples/window.xlsx)
+
 ## Choose a task
 
 | Open example | What the review produces | Local MCP tool |

@@ -8,6 +8,12 @@
 
 这十个工具均免费。网页界面为英文，支持本地使用，无需注册、API 密钥、购买图书或安装 AI 客户端。下载离线版 ZIP 并解压，双击里面的 HTML 文件即可使用。`Save offline` 保存工具本身，`Save inputs` 单独保存当前填写的数据。
 
+[![维护窗口示例显示第二项检查比见证人可用时间多出 10 分钟](https://dcfg-field-tools.geese1028.chatgpt.site/samples/maintenance-window.png)](https://dcfg-field-tools.geese1028.chatgpt.site/#window)
+
+[十份 Excel 示例报告](https://dcfg-field-tools.geese1028.chatgpt.site/samples/dcfg-sample-reports.zip) · [单独下载维护窗口报告](https://dcfg-field-tools.geese1028.chatgpt.site/samples/window.xlsx) · [逐项复现示例](examples/README.md)
+
+例如，技术尽调的虚构项目声称可用 IT 容量为 32 MW。冷却证据只能支持最高 29 MW，公用电力条件还没核实。查看[示例报告](https://dcfg-field-tools.geese1028.chatgpt.site/samples/diligence.xlsx)，可以看到这 3 MW 差额和仍待补充的材料。
+
 | 工具 | 能回答的问题 |
 | --- | --- |
 | [维护窗口](https://dcfg-field-tools.geese1028.chatgpt.site/#window) | 人员、仪表和场地的时间冲突在哪里？ |
