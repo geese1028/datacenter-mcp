@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.geese1028/datacenter-mcp",
+  "title": "DCFG Field Tools",
+  "description": "Review data center maintenance windows, commissioning records, telemetry, cooling and site capacity.",
+  "version": "2.1.0",
+  "repository": {
+    "url": "https://github.com/geese1028/datacenter-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://datacenterfieldguides.com/ai-auditor",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/geese1028/datacenter-mcp/releases/download/v2.1.0/dcfg-field-tools.mcpb",
+      "fileSha256": "5fc39491bc5f50a929a8c701b211e3ec112c3f04aef675f85863b5f0d4eb8c33",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "npm",
+      "identifier": "datacenter-mcp",
+      "version": "2.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.datacenterfieldguides.com/mcp"
+    }
+  ]
+}

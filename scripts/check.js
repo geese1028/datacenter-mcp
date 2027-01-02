@@ -60,6 +60,7 @@ const files = new Set([
   'index.js',
   'package-lock.json',
   'package.json',
+  'server.json',
   'smithery.yaml',
   ...['calendar', 'catalog', 'core', 'io', 'server', 'workbook', 'workflows'].map(
     (x) => 'lib/' + x + '.js',

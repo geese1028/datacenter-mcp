@@ -1,5 +1,6 @@
 {
   "name": "datacenter-mcp",
+  "mcpName": "io.github.geese1028/datacenter-mcp",
   "version": "2.1.0",
   "description": "Ten free data center review tools for maintenance planning, telemetry, commissioning and due diligence. Offline HTML, CLI and local MCP.",
   "type": "module",
@@ -15,6 +16,7 @@
     "README.md",
     "LICENSE",
     "smithery.yaml",
+    "server.json",
     "data/protocols.json",
     "examples/",
     "index.html",

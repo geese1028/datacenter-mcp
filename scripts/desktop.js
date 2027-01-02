@@ -87,12 +87,25 @@ const server = {
       fileSha256: sha,
       transport: { type: 'stdio' },
     },
+    {
+      registryType: 'npm',
+      identifier: 'datacenter-mcp',
+      version: VERSION,
+      transport: { type: 'stdio' },
+    },
+  ],
+  remotes: [
+    {
+      type: 'streamable-http',
+      url: 'https://mcp.datacenterfieldguides.com/mcp',
+    },
   ],
 };
 mkdirSync(dest, { recursive: true });
 writeFileSync(dest + name, bytes);
 writeFileSync(dest + name + '.sha256', sha + '  ' + name + '\n');
 writeFileSync(dest + 'server.json', pretty(server));
+writeFileSync('server.json', pretty(server));
 console.log(
   'Desktop release · ' + tools.length + ' tools · ' + bytes.length + ' bytes · ' + dest + name,
 );
